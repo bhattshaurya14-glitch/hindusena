@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hindu Sena - Welfare and Upliftment of Hindu Community</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel for traditional headers, Poppins for body, Yatra One for Hindi traditional flavor -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Poppins:wght@300;400;500;600;700&family=Yatra+One&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        saffron: {
+                            50: '#fffaf5',
+                            100: '#fff3e5',
+                            200: '#ffe3c2',
+                            300: '#ffd099',
+                            400: '#ff9933', // Primary light orange
+                            500: '#f57c00',
+                            600: '#e65100',
+                            700: '#bf360c',
+                        },
+                        accentred: {
+                            500: '#D32F2F', // Primary Crimson Red
+                            700: '#B71C1C',
+                            900: '#7F0000',
+                        }
+                    },
+                    fontFamily: {
+                        traditional: ['Cinzel', 'serif'],
+                        devanagari: ['Yatra One', 'serif'],
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Apply the requested 22px writing font dynamically to all content descriptions */
+        .content-text {
+            font-size: 22px !important;
+            line-height: 1.7;
+        }
+        
+        /* Smooth scale animation */
+        .hover-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hover-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(211, 47, 47, 0.15);
+        }
+
+        /* Language gate blur effects */
+        .blur-lock {
+            filter: blur(8px);
+            pointer-events: none;
+            user-select: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans selection:bg-saffron-400 selection:text-white overflow-hidden">
+
+    <!-- Fullscreen Language Selection Screen (First thing user interacts with) -->
+    <div id="language-gate" class="fixed inset-0 z-[9999] bg-gradient-to-br from-saffron-500 via-accentred-700 to-accentred-900 flex items-center justify-center p-4 transition-all duration-700 ease-in-out">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-saffron-400/20 via-transparent to-transparent opacity-80 pointer-events-none"></div>
+        
+        <div class="bg-white/95 backdrop-blur-md rounded-3xl max-w-lg w-full p-8 text-center shadow-2xl border-4 border-saffron-400 transform scale-100 transition-all duration-500 relative overflow-hidden">
+            <!-- Decorative Border Swirls -->
+            <div class="absolute -top-10 -right-10 w-24 h-24 bg-saffron-100 rounded-full opacity-50"></div>
+            <div class="absolute -bottom-10 -left-10 w-24 h-24 bg-accentred-100 rounded-full opacity-50"></div>
+
+            <!-- Official Emblem inside Selector -->
+            <div class="relative inline-block mb-6">
+                <div class="absolute -inset-1.5 bg-gradient-to-r from-saffron-400 to-accentred-500 rounded-full blur opacity-75"></div>
+                <img class="relative h-28 w-28 rounded-full border-2 border-saffron-400 object-cover shadow-lg mx-auto" 
+                     src="image_6dd425.png" 
+                     alt="Hindu Sena Emblem" 
+                     onerror="this.onerror=null; this.src="https://drive.google.com/file/d/1UzGRl0R56APecbTiGzcE1DlMC_Y-zR9P/view?usp=drive_link" height=50% width=50%>
+            </div>
+
+            <!-- Greetings in Hindi, Gujarati and English -->
+            <div class="space-y-2 mb-8">
+                <h1 class="font-devanagari text-3xl text-accentred-900 leading-normal">हिन्दू सेना पोर्टल में आपका स्वागत है</h1>
+                <h2 class="font-sans text-xl text-saffron-600 font-bold leading-normal">હિન્દુ સેના પોર્ટલમાં આપનું સ્વાગત છે</h2>
+                <p class="font-traditional text-lg font-bold text-saffron-700 tracking-wider">WELCOME TO HINDU SENA PORTAL</p>
+                <div class="w-16 h-1 bg-gradient-to-r from-saffron-400 to-accentred-500 mx-auto my-3 rounded-full"></div>
+                <p class="text-gray-600 font-medium text-sm">कृपया अपनी पसंदीदा भाषा का चयन करें | કૃપા કરીને તમારી પસંદગીની ભાષા પસંદ કરો | Please choose your preferred language</p>
+            </div>
+
+            <!-- Selection Action Buttons -->
+            <div class="grid grid-cols-1 gap-4">
+                <button onclick="selectLanguage('hi')" class="group relative bg-gradient-to-r from-saffron-400 to-saffron-600 hover:from-saffron-500 hover:to-saffron-700 text-white font-extrabold text-xl py-4 px-6 rounded-2xl shadow-md transition-all transform hover:-translate-y-1 flex items-center justify-between">
+                    <span class="flex items-center gap-3">
+                        <span class="bg-white/20 w-8 h-8 rounded-lg flex items-center justify-center text-base">ॐ</span>
+                        <span>हिन्दी (Hindi)</span>
+                    </span>
+                    <i class="fa-solid fa-chevron-right text-sm opacity-60 group-hover:translate-x-1 transition-all"></i>
+                </button>
+
+                <button onclick="selectLanguage('gu')" class="group relative bg-gradient-to-r from-amber-500 to-saffron-600 hover:from-amber-600 hover:to-saffron-700 text-white font-extrabold text-xl py-4 px-6 rounded-2xl shadow-md transition-all transform hover:-translate-y-1 flex items-center justify-between">
+                    <span class="flex items-center gap-3">
+                        <span class="bg-white/20 w-8 h-8 rounded-lg flex items-center justify-center text-base">શ્રી</span>
+                        <span>ગુજરાતી (Gujarati)</span>
+                    </span>
+                    <i class="fa-solid fa-chevron-right text-sm opacity-60 group-hover:translate-x-1 transition-all"></i>
+                </button>
+                
+                <button onclick="selectLanguage('en')" class="group relative bg-gradient-to-r from-accentred-500 to-accentred-700 hover:from-accentred-600 hover:to-accentred-900 text-white font-extrabold text-xl py-4 px-6 rounded-2xl shadow-md transition-all transform hover:-translate-y-1 flex items-center justify-between">
+                    <span class="flex items-center gap-3">
+                        <span class="bg-white/20 w-8 h-8 rounded-lg flex items-center justify-center text-sm"><i class="fa-solid fa-globe"></i></span>
+                        <span>English</span>
+                    </span>
+                    <i class="fa-solid fa-chevron-right text-sm opacity-60 group-hover:translate-x-1 transition-all"></i>
+                </button>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-gray-100 text-[11px] text-gray-400 font-sans flex justify-between items-center">
+                <span>Source: Hindu Sena.docx</span>
+                <span>Headquarters: New Delhi</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Website Wrap (Initially blurred until language selection is finalized) -->
+    <div id="main-content" class="blur-lock transition-all duration-700">
+
+        <!-- Navigation Bar -->
+        <nav class="sticky top-0 z-50 bg-white shadow-md border-b-2 border-saffron-400">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-24">
+                    <div class="flex items-center space-x-3">
+                        <div class="flex-shrink-0 flex items-center">
+                            <!-- Primary Image Logo -->
+                            <img class="h-16 w-16 rounded-full border-2 border-saffron-400 shadow-md object-cover" 
+                                 src="image_6dd425.png" 
+                                 alt="Hindu Sena Logo" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/150x150/FF9933/FFFFFF?text=🕉+HINDU+SENA'">
+                        </div>
+                        <div>
+                            <span class="font-traditional text-2xl sm:text-3xl font-extrabold text-accentred-500 tracking-wide block">हिन्दू सेना</span>
+                            <span class="text-xs uppercase tracking-wider text-saffron-600 font-bold block -mt-1 font-sans" data-translate="sub_logo">Hindu Sena National</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Desktop Menu -->
+                    <div class="hidden lg:flex items-center space-x-6">
+                        <a href="#about" class="text-gray-700 hover:text-accentred-500 px-3 py-2 font-semibold transition-colors" data-translate="nav_about">About</a>
+                        <a href="#introduction" class="text-gray-700 hover:text-accentred-500 px-3 py-2 font-semibold transition-colors" data-translate="nav_intro">Introduction</a>
+                        <a href="#official-docs" class="text-gray-700 hover:text-accentred-500 px-3 py-2 font-semibold transition-colors" data-translate="nav_docs">Documents</a>
+                        <a href="#wings" class="text-gray-700 hover:text-accentred-500 px-3 py-2 font-semibold transition-colors" data-translate="nav_wings">Sena Wings</a>
+                        <a href="#objectives" class="text-gray-700 hover:text-accentred-500 px-3 py-2 font-semibold transition-colors" data-translate="nav_objectives">Objectives</a>
+                        <a href="#campaigns" class="text-gray-700 hover:text-accentred-500 px-3 py-2 font-semibold transition-colors" data-translate="nav_campaigns">Campaigns</a>
+                        <a href="#associates" class="text-gray-700 hover:text-accentred-500 px-3 py-2 font-semibold transition-colors" data-translate="nav_leaders">Leadership</a>
+                        
+                        <!-- Inline Language Switcher Selector -->
+                        <div class="relative inline-block text-left ml-2 border-l border-gray-200 pl-4">
+                            <select id="header-lang-switch" onchange="toggleSiteLanguage(this.value)" class="bg-saffron-50 border border-saffron-300 text-saffron-800 text-sm font-bold rounded-xl px-3 py-1.5 focus:ring-2 focus:ring-accentred-500 focus:outline-none cursor-pointer">
+                                <option value="en">English</option>
+                                <option value="hi">हिन्दी</option>
+                                <option value="gu">ગુજરાતી</option>
+                            </select>
+                        </div>
+
+                        <a href="#contact" class="bg-gradient-to-r from-saffron-400 to-accentred-500 hover:from-saffron-500 hover:to-accentred-700 text-white px-5 py-3 rounded-xl font-bold transition-all shadow-md" data-translate="nav_join_btn">Join Us</a>
+                    </div>
+                    
+                    <!-- Mobile menu and language button -->
+                    <div class="flex items-center lg:hidden space-x-3">
+                        <select id="mobile-lang-switch" onchange="toggleSiteLanguage(this.value)" class="bg-saffron-100 border border-saffron-300 text-saffron-800 text-xs font-bold rounded-lg px-2 py-1 focus:outline-none">
+                            <option value="en">EN</option>
+                            <option value="hi">हिन्दी</option>
+                            <option value="gu">ગુજરાતી</option>
+                        </select>
+                        <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-accentred-500 hover:text-saffron-600 hover:bg-gray-100 focus:outline-none" aria-controls="mobile-menu" aria-expanded="false">
+                            <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div class="hidden lg:hidden bg-white border-t border-gray-100" id="mobile-menu">
+                <div class="px-4 pt-2 pb-4 space-y-2">
+                    <a href="#about" onclick="toggleMenu()" class="block px-3 py-3 rounded-lg text-lg font-medium text-gray-700 hover:bg-saffron-50 hover:text-accentred-500" data-translate="nav_about">About</a>
+                    <a href="#introduction" onclick="toggleMenu()" class="block px-3 py-3 rounded-lg text-lg font-medium text-gray-700 hover:bg-saffron-50 hover:text-accentred-500" data-translate="nav_intro">Introduction</a>
+                    <a href="#official-docs" onclick="toggleMenu()" class="block px-3 py-3 rounded-lg text-lg font-medium text-gray-700 hover:bg-saffron-50 hover:text-accentred-500" data-translate="nav_docs">Documents</a>
+                    <a href="#wings" onclick="toggleMenu()" class="block px-3 py-3 rounded-lg text-lg font-medium text-gray-700 hover:bg-saffron-50 hover:text-accentred-500" data-translate="nav_wings">Sena Wings</a>
+                    <a href="#objectives" onclick="toggleMenu()" class="block px-3 py-3 rounded-lg text-lg font-medium text-gray-700 hover:bg-saffron-50 hover:text-accentred-500" data-translate="nav_objectives">Objectives</a>
+                    <a href="#campaigns" onclick="toggleMenu()" class="block px-3 py-3 rounded-lg text-lg font-medium text-gray-700 hover:bg-saffron-50 hover:text-accentred-500" data-translate="nav_campaigns">Campaigns</a>
+                    <a href="#associates" onclick="toggleMenu()" class="block px-3 py-3 rounded-lg text-lg font-medium text-gray-700 hover:bg-saffron-50 hover:text-accentred-500" data-translate="nav_leaders">Leadership</a>
+                    <a href="#contact" onclick="toggleMenu()" class="block text-center bg-gradient-to-r from-saffron-400 to-accentred-500 text-white px-4 py-3 rounded-xl font-bold" data-translate="nav_join_btn">Join Us</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Header Section -->
+        <header class="relative bg-gradient-to-br from-saffron-50 via-white to-saffron-100 py-16 md:py-28 overflow-hidden border-b border-saffron-200">
+            <!-- Absolute Design Accents -->
+            <div class="absolute -top-12 -right-12 w-64 h-64 bg-saffron-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
+            <div class="absolute -bottom-16 -left-16 w-80 h-80 bg-accentred-100 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center space-x-2 bg-saffron-100 border border-saffron-300 text-saffron-700 px-4 py-2 rounded-full text-sm font-bold tracking-wider uppercase shadow-sm">
+                            <span class="flex h-3 w-3 relative">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accentred-500 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-3 w-3 bg-accentred-500"></span>
+                            </span>
+                            <span data-translate="official_portal">Official Portal of Hindu Sena</span>
+                        </div>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-accentred-900 font-traditional leading-tight">
+                            धर्मा रक्षति रक्षितः <br>
+                            <span class="text-saffron-500 drop-shadow-sm font-sans">HINDU SENA</span>
+                        </h1>
+                        <p class="content-text text-gray-700 max-w-2xl mx-auto lg:mx-0 font-sans" data-translate="hero_description">
+                            Preserving, promoting, and protecting the rich cultural heritage, sovereign sanctity, and lawful interests of the Hindu community nationwide.
+                        </p>
+                        <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 pt-4">
+                            <a href="#about" class="bg-accentred-500 hover:bg-accentred-700 text-white text-lg font-bold px-8 py-4 rounded-xl shadow-lg transition-all text-center" data-translate="hero_learn_more">
+                                Learn More <i class="fa-solid fa-arrow-right ml-2"></i>
+                            </a>
+                            <a href="#official-docs" class="bg-white border-2 border-saffron-400 text-accentred-500 hover:bg-saffron-50 text-lg font-bold px-8 py-4 rounded-xl shadow-sm transition-all text-center">
+                                <i class="fa-regular fa-file-word text-blue-600 mr-2"></i> <span data-translate="reference_doc_btn">Reference Document</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative group">
+                            <!-- Glow Behind Emblem -->
+                            <div class="absolute -inset-1.5 bg-gradient-to-r from-saffron-400 to-accentred-500 rounded-full blur opacity-60 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                            <div class="relative bg-white p-6 rounded-full shadow-2xl">
+                                <!-- Featured Official Logo -->
+                                <img class="w-64 h-64 md:w-80 md:h-80 rounded-full object-cover shadow-inner mx-auto transform hover:rotate-3 transition duration-500" 
+                                     src="image_6dd425.png" 
+                                     alt="Official Hindu Sena Circular Logo"
+                                     onerror="this.onerror=null; this.src='https://placehold.co/400x400/FF9933/FFFFFF?text=🕉️+HINDU+SENA'">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </header>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <!-- Mini Logo over Header -->
+                    <img class="h-14 w-14 rounded-full border border-saffron-400 shadow mx-auto mb-3" 
+                         src="image_6dd425.png" 
+                         alt="Hindu Sena Miniature Logo"
+                         onerror="this.onerror=null; this.src='https://placehold.co/100x100/FF9933/FFFFFF?text=🕉️'">
+                    <h2 class="text-base text-saffron-600 font-extrabold uppercase tracking-widest font-sans" data-translate="about_mini">Who We Are</h2>
+                    <p class="mt-2 text-3xl md:text-4xl font-extrabold font-traditional text-accentred-900" data-translate="about_title">About Hindu Sena</p>
+                    <div class="w-24 h-1.5 bg-gradient-to-r from-saffron-400 to-accentred-500 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
+                    <!-- Highlight Card 1 -->
+                    <div class="bg-gradient-to-br from-saffron-50 to-white p-8 md:p-10 rounded-3xl border border-saffron-200 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+                        <div>
+                            <div class="w-14 h-14 bg-saffron-400 text-white rounded-2xl flex items-center justify-center text-2xl shadow-md mb-6">
+                                <i class="fa-solid fa-hands-praying"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-accentred-900 mb-4 font-traditional" data-translate="about_card_1_title">Our Core Welfare & Upliftment</h3>
+                            <p class="content-text text-gray-700 font-sans" data-translate="about_card_1_desc">
+                                We are a Non-Profit Organization headquartered in New Delhi and with branches operating active welfare units across India, working persistently for the empowerment, unity, and educational upliftment of the Hindu Community.
+                            </p>
+                        </div>
+                        <div class="mt-6 border-t border-saffron-100 pt-4 text-saffron-600 font-bold text-sm tracking-wide font-sans" data-translate="about_card_1_footer">
+                            <i class="fa-solid fa-building-flag mr-2"></i> HEADQUARTERED IN NEW DELHI
+                        </div>
+                    </div>
+
+                    <!-- Highlight Card 2 -->
+                    <div class="bg-gradient-to-br from-red-50 to-white p-8 md:p-10 rounded-3xl border border-red-100 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+                        <div>
+                            <div class="w-14 h-14 bg-accentred-500 text-white rounded-2xl flex items-center justify-center text-2xl shadow-md mb-6">
+                                <i class="fa-solid fa-gavel"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-accentred-900 mb-4 font-traditional" data-translate="about_card_2_title">Defense of Sovereignty</h3>
+                            <p class="content-text text-gray-700 font-sans" data-translate="about_card_2_desc">
+                                Hindu Sena will highlight, protest, and pursue legally robust action against any person or entity causing harm to the sovereign borders, security, laws, and constitutional integrity of India and Sanatana Dharma.
+                            </p>
+                        </div>
+                        <div class="mt-6 border-t border-red-100 pt-4 text-accentred-500 font-bold text-sm tracking-wide font-sans" data-translate="about_card_2_footer">
+                            <i class="fa-solid fa-shield-halved mr-2"></i> DEFENDING DHARMA & SOVEREIGNTY
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Focus Statement Section -->
+                <div class="mt-16 bg-gradient-to-r from-accentred-900 to-red-800 text-white rounded-3xl p-8 md:p-12 shadow-xl relative overflow-hidden">
+                    <div class="absolute right-0 bottom-0 opacity-10 pointer-events-none">
+                        <i class="fa-solid fa-gandasa text-[250px]"></i>
+                    </div>
+                    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center font-sans">
+                        <div class="lg:col-span-8 space-y-4">
+                            <h4 class="text-xl font-bold text-saffron-300 uppercase tracking-wider font-traditional" data-translate="historical_heading">Addressing Historical & Modern Challenges</h4>
+                            <p class="content-text text-white font-medium" data-translate="historical_desc">
+                                We aim to raise vital historical and cultural awareness around the degradation of almost 40,000 Hindu Temples and systemic atrocities faced since the earliest foreign invasions. Simultaneously, we stand firmly opposed to Shariah law implementation, love jihad, Islamic extremism, and the Islamization of Indian societal constructs in any form.
+                            </p>
+                        </div>
+                        <div class="lg:col-span-4 flex justify-center lg:justify-end">
+                            <a href="#contact" class="bg-saffron-400 hover:bg-saffron-50 text-accentred-900 text-lg font-extrabold px-8 py-4 rounded-xl transition duration-300 shadow-lg text-center w-full lg:w-auto font-sans" data-translate="historical_support_btn">
+                                Support Our Cause
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Introduction Section -->
+        <section id="introduction" class="py-20 bg-gray-50 border-t border-b border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Details Info -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <h2 class="text-base text-saffron-600 font-extrabold uppercase tracking-widest font-sans" data-translate="intro_mini">Our Foundation</h2>
+                        <h3 class="text-3xl md:text-4xl font-extrabold font-traditional text-accentred-900" data-translate="intro_title">Founded in 2011 by Mr. Vishnu Gupta</h3>
+                        <p class="content-text text-gray-700 font-sans" data-translate="intro_p1">
+                            Hindu Sena was established in 2011 by esteemed Hindu Nationalist leader **Mr. Vishnu Gupta** with a core purpose: to challenge and oppose any activities objectionable to India's sacred heritage and Hindu religion.
+                        </p>
+                        <p class="content-text text-gray-700 font-sans" data-translate="intro_p2">
+                            We achieve these directives through purely constitutional means, utilizing legal representations, peaceful democratic protests, and continuous public activism to defend our roots.
+                        </p>
+                        <div class="p-6 bg-white rounded-2xl border-l-4 border-accentred-500 shadow-sm font-sans">
+                            <p class="italic text-lg text-gray-600 font-semibold" data-translate="intro_quote">
+                                "Protest is a sacred Constitutional Right of every Indian citizen, and we utilize it to guard our ancient civilization against modern threats."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right Visual Stats -->
+                    <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6 font-sans">
+                        <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                            <span class="text-5xl font-black text-saffron-400">2011</span>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-800 mb-1" data-translate="stat_1_title">Inception Year</h4>
+                                <p class="text-gray-500" data-translate="stat_1_desc">Formed as a national front to address crucial community welfare.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                            <span class="text-5xl font-black text-accentred-500">25+</span>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-800 mb-1" data-translate="stat_2_title">State Presidents</h4>
+                                <p class="text-gray-500" data-translate="stat_2_desc">Active structural presence across almost all states & territories.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                            <span class="text-5xl font-black text-saffron-400">40K</span>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-800 mb-1" data-translate="stat_3_title">Temples Spotlighted</h4>
+                                <p class="text-gray-500" data-translate="stat_3_desc">Advocacy to reclaim and reconstruct historic spaces.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                            <span class="text-5xl font-black text-accentred-500">3</span>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-800 mb-1" data-translate="stat_4_title">Specialized Wings</h4>
+                                <p class="text-gray-500" data-translate="stat_4_desc">Dedicated youth, student, and women divisions.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Official Reference Document Section -->
+        <section id="official-docs" class="py-16 bg-gradient-to-br from-orange-50 via-white to-orange-100 border-b border-saffron-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-3xl border border-saffron-300 p-8 md:p-12 shadow-lg flex flex-col md:flex-row items-center gap-8 justify-between relative overflow-hidden">
+                    <div class="absolute -right-10 -top-10 w-40 h-40 bg-saffron-100 rounded-full opacity-30 pointer-events-none"></div>
+                    <div class="flex items-start gap-5 font-sans">
+                        <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-4xl shadow-sm flex-shrink-0">
+                            <i class="fa-regular fa-file-word"></i>
+                        </div>
+                        <div>
+                            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider" data-translate="charter_label">Official Source Charter</span>
+                            <h3 class="text-2xl md:text-3xl font-bold text-accentred-900 font-traditional mt-2">Source Reference: Hindu Sena.docx</h3>
+                            <p class="content-text text-gray-600 mt-2 max-w-3xl font-sans" data-translate="charter_text">
+                                All information, core mandates, national associate list, and official state leader designations displayed on this portal are directly compiled from the verified organization file <strong class="text-gray-800 font-bold">"Hindu Sena.docx"</strong>.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0 w-full md:w-auto font-sans">
+                        <button onclick="prefillContact('Charter Document Request')" class="w-full md:w-auto bg-gradient-to-r from-saffron-400 to-accentred-500 text-white font-extrabold px-6 py-4 rounded-xl shadow hover:brightness-105 transition-all text-center flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-circle-info"></i> <span data-translate="charter_button">Request Verification Desk</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wings Section -->
+        <section id="wings" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-base text-saffron-600 font-extrabold uppercase tracking-widest font-sans" data-translate="wings_mini">Our Verticals</h2>
+                    <p class="mt-2 text-3xl md:text-4xl font-extrabold font-traditional text-accentred-900" data-translate="wings_title">Dedicated Volunteers Wings</p>
+                    <div class="w-24 h-1.5 bg-gradient-to-r from-saffron-400 to-accentred-500 mx-auto mt-4 rounded-full"></div>
+                    <p class="mt-4 text-lg text-gray-600 font-sans animate-pulse" data-translate="wings_sub">Empowering every section of our community with customized focus, leadership, and resources.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Students' Wing -->
+                    <div class="bg-gradient-to-b from-orange-50 to-white border border-saffron-200 rounded-3xl p-8 hover-card flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 bg-gradient-to-br from-saffron-400 to-saffron-500 text-white rounded-2xl flex items-center justify-center text-2xl shadow-md mb-6">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3 font-traditional" data-translate="wing_1_title">Students' Wing</h3>
+                            <span class="inline-block bg-saffron-100 text-saffron-800 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4 font-sans" data-translate="wing_1_tag">Hindu Vidyarthi Sena</span>
+                            <p class="content-text text-gray-600 font-sans" data-translate="wing_1_desc">
+                                Fostering cultural pride, ethical awareness, and student support structures in institutions across India. Helping students connect with their timeless heritage.
+                            </p>
+                        </div>
+                        <div class="pt-6 mt-6 border-t border-saffron-100 font-sans">
+                            <button onclick="openJoinForm('Students Wing - Hindu Vidyarthi Sena')" class="text-accentred-500 hover:text-accentred-700 font-bold flex items-center gap-2">
+                                <span data-translate="wing_1_join">Join Vidyarthi Sena</span> <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Youth Wing -->
+                    <div class="bg-gradient-to-b from-red-50 to-white border border-red-100 rounded-3xl p-8 hover-card flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 bg-gradient-to-br from-accentred-500 to-red-600 text-white rounded-2xl flex items-center justify-center text-2xl shadow-md mb-6">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3 font-traditional" data-translate="wing_2_title">Youth Wing</h3>
+                            <span class="inline-block bg-red-100 text-accentred-800 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4 font-sans" data-translate="wing_2_tag">Hindu Yuva Sena</span>
+                            <p class="content-text text-gray-600 font-sans" data-translate="wing_2_desc">
+                                Forming the vanguard of active societal service, community protection, sports coordination, and robust legal/social advocacy in every locality.
+                            </p>
+                        </div>
+                        <div class="pt-6 mt-6 border-t border-red-100 font-sans">
+                            <button onclick="openJoinForm('Youth Wing - Hindu Yuva Sena')" class="text-accentred-500 hover:text-accentred-700 font-bold flex items-center gap-2">
+                                <span data-translate="wing_2_join">Join Yuva Sena</span> <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Women's Wing -->
+                    <div class="bg-gradient-to-b from-amber-50 to-white border border-amber-200 rounded-3xl p-8 hover-card flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 bg-gradient-to-br from-amber-500 to-saffron-400 text-white rounded-2xl flex items-center justify-center text-2xl shadow-md mb-6">
+                                <i class="fa-solid fa-person-breastfeeding"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3 font-traditional" data-translate="wing_3_title">Women's Wing</h3>
+                            <span class="inline-block bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4 font-sans" data-translate="wing_3_tag">Hindu Nari Sena</span>
+                            <p class="content-text text-gray-600 font-sans" data-translate="wing_3_desc">
+                                Driving home-front cultural preservation, educational welfare, self-defense learning, and direct assistance groups for underprivileged women.
+                            </p>
+                        </div>
+                        <div class="pt-6 mt-6 border-t border-amber-100 font-sans">
+                            <button onclick="openJoinForm('Women\'s Wing - Hindu Nari Sena')" class="text-accentred-500 hover:text-accentred-700 font-bold flex items-center gap-2">
+                                <span data-translate="wing_3_join">Join Nari Sena</span> <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Objectives Section -->
+        <section id="objectives" class="py-20 bg-gradient-to-b from-gray-50 to-orange-50 border-t border-saffron-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-base text-saffron-600 font-extrabold uppercase tracking-widest font-sans" data-translate="obj_mini">Our Directives</h2>
+                    <p class="mt-2 text-3xl md:text-4xl font-extrabold font-traditional text-accentred-900" data-translate="obj_title">Key Objectives</p>
+                    <div class="w-24 h-1.5 bg-gradient-to-r from-saffron-400 to-accentred-500 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Obj 1 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-150 hover:border-saffron-400 transition-all flex flex-col space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-saffron-100 text-saffron-600 flex items-center justify-center text-xl font-bold font-sans">
+                            1
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 font-traditional" data-translate="obj_1_title">Unity over Caste</h3>
+                        <p class="content-text text-gray-600 font-sans" data-translate="obj_1_desc">
+                            To uplift the Hindu Community, resolutely ignoring historical caste divisions, unifying all as **"ONE"** singular, robust Hindu Sena.
+                        </p>
+                    </div>
+
+                    <!-- Obj 2 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-150 hover:border-saffron-400 transition-all flex flex-col space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-saffron-100 text-saffron-600 flex items-center justify-center text-xl font-bold font-sans">
+                            2
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 font-traditional" data-translate="obj_2_title">Raise Legal Objection</h3>
+                        <p class="content-text text-gray-600 font-sans" data-translate="obj_2_desc">
+                            Object and organize democratic protests against any public or private activities, content, or actions that insult Hindu and Indian Heritage.
+                        </p>
+                    </div>
+
+                    <!-- Obj 3 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-150 hover:border-saffron-400 transition-all flex flex-col space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-saffron-100 text-saffron-600 flex items-center justify-center text-xl font-bold font-sans">
+                            3
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 font-traditional" data-translate="obj_3_title">Take Judicial Measures</h3>
+                        <p class="content-text text-gray-600 font-sans" data-translate="obj_3_desc">
+                            Mobilize our core legal cell to take robust court and law enforcement action against anti-constitutional, discriminatory, or offensive campaigns.
+                        </p>
+                    </div>
+
+                    <!-- Obj 4 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-150 hover:border-saffron-400 transition-all flex flex-col space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-saffron-100 text-saffron-600 flex items-center justify-center text-xl font-bold font-sans">
+                            4
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 font-traditional" data-translate="obj_4_title">Spread Sanatana Dharma</h3>
+                        <p class="content-text text-gray-600 font-sans" data-translate="obj_4_desc">
+                            Increase fundamental spiritual awareness, scientific validation, and philosophical teachings of Sanatana Dharma amongst local citizens.
+                        </p>
+                    </div>
+
+                    <!-- Obj 5 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-150 hover:border-saffron-400 transition-all flex flex-col space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-saffron-100 text-saffron-600 flex items-center justify-center text-xl font-bold font-sans">
+                            5
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 font-traditional" data-translate="obj_5_title">Cow Protection (Gau Seva)</h3>
+                        <p class="content-text text-gray-600 font-sans" data-translate="obj_5_desc">
+                            Prevent illegal animal transport, support local cow shelters (Gaushalas), and lobby for strict enforcement of cow welfare rules across the nation.
+                        </p>
+                    </div>
+
+                    <!-- Obj 6 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-150 hover:border-saffron-400 transition-all flex flex-col space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-saffron-100 text-saffron-600 flex items-center justify-center text-xl font-bold font-sans">
+                            6
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 font-traditional" data-translate="obj_6_title">Dharmik Culture Promotion</h3>
+                        <p class="content-text text-gray-600 font-sans" data-translate="obj_6_desc">
+                            Actively fund and promote traditional, spiritual practices, local temple festivals, custom rituals, and Vedic education programs in rural communities.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Campaigns Section (Love Jihad & Land Jihad) -->
+        <section id="campaigns" class="py-20 bg-white border-t border-b border-saffron-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-base text-accentred-500 font-extrabold uppercase tracking-widest font-sans" data-translate="campaigns_mini">Current Challenges</h2>
+                    <p class="mt-2 text-3xl md:text-4xl font-extrabold font-traditional text-accentred-900" data-translate="campaigns_title">Special Awareness Campaigns</p>
+                    <div class="w-24 h-1.5 bg-gradient-to-r from-saffron-400 to-accentred-500 mx-auto mt-4 rounded-full"></div>
+                    <p class="mt-4 text-lg text-gray-600 font-sans" data-translate="campaigns_sub">Active public programs and legal awareness forums launched to educate and protect our families and lands.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    
+                    <!-- Love Jihad Awareness Card -->
+                    <div class="bg-gradient-to-br from-red-50 to-white border border-red-100 rounded-3xl p-8 md:p-10 flex flex-col justify-between shadow-sm hover:shadow-lg transition duration-300">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-red-500 to-accentred-700 text-white rounded-2xl flex items-center justify-center text-3xl shadow-md">
+                                    <i class="fa-solid fa-heart-crack"></i>
+                                </div>
+                                <span class="bg-red-100 text-accentred-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest font-sans">Active Protection</span>
+                            </div>
+                            <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4 font-traditional" data-translate="love_jihad_title">Love Jihad Awareness</h3>
+                            <p class="content-text text-gray-600 font-sans" data-translate="love_jihad_desc">
+                                Conducting public awareness drives, helpline setups, and legal protection counseling to prevent fraudulent, coercive, or identity-hiding marriages aimed at forced religious conversions.
+                            </p>
+                        </div>
+                        <div class="pt-8 mt-8 border-t border-red-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 font-sans">
+                            <span class="text-accentred-500 font-bold text-sm"><i class="fa-solid fa-phone-volume mr-2"></i> Legal & Family Help Support Available</span>
+                            <button onclick="prefillContact('Love Jihad Help Desk')" class="bg-accentred-500 hover:bg-accentred-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition shadow-sm" data-translate="campaign_support_btn">Report an Incident</button>
+                        </div>
+                    </div>
+
+                    <!-- Land Jihad Awareness Card -->
+                    <div class="bg-gradient-to-br from-amber-50 to-white border border-amber-200 rounded-3xl p-8 md:p-10 flex flex-col justify-between shadow-sm hover:shadow-lg transition duration-300">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-amber-500 to-saffron-500 text-white rounded-2xl flex items-center justify-center text-3xl shadow-md">
+                                    <i class="fa-solid fa-map-location"></i>
+                                </div>
+                                <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest font-sans">Territorial Vigilance</span>
+                            </div>
+                            <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4 font-traditional" data-translate="land_jihad_title">Land Jihad Vigilance</h3>
+                            <p class="content-text text-gray-600 font-sans" data-translate="land_jihad_desc">
+                                Advocating for strict land laws, identifying illegal encroachments on public spaces, forest lands, and near historic heritage temples, and seeking judicial remedies against systematic demographic alterations.
+                            </p>
+                        </div>
+                        <div class="pt-8 mt-8 border-t border-amber-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 font-sans">
+                            <span class="text-saffron-600 font-bold text-sm"><i class="fa-solid fa-scale-balanced mr-2"></i> Land Encroachment Registry Cell</span>
+                            <button onclick="prefillContact('Land Encroachment Cell')" class="bg-saffron-500 hover:bg-saffron-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition shadow-sm" data-translate="campaign_support_btn">Report an Encroachment</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Associates Section with Live Search/Filter -->
+        <section id="associates" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <h2 class="text-base text-saffron-600 font-extrabold uppercase tracking-widest font-sans" data-translate="leaders_mini">Our Backbone</h2>
+                    <p class="mt-2 text-3xl md:text-4xl font-extrabold font-traditional text-accentred-900" data-translate="leaders_title">Hindu Sena Leaders & Associates</p>
+                    <div class="w-24 h-1.5 bg-gradient-to-r from-saffron-400 to-accentred-500 mx-auto mt-4 rounded-full"></div>
+                    <p class="mt-4 text-lg text-gray-600 font-sans" data-translate="leaders_sub">Our National Executives and Dedicated State Presidents steering structural development throughout India (transcribed from Hindu Sena.docx).</p>
+                </div>
+
+                <!-- Dynamic Interactive Controls -->
+                <div class="bg-saffron-50 p-6 rounded-2xl border border-saffron-200 mb-8 max-w-4xl mx-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Search Input -->
+                        <div class="relative font-sans">
+                            <label for="associate-search" class="sr-only">Search leader name or region</label>
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa-solid fa-magnifying-glass text-gray-400"></i>
+                            </span>
+                            <input type="text" id="associate-search" oninput="filterAssociates()" 
+                                   class="w-full pl-10 pr-4 py-3 border border-saffron-300 rounded-xl focus:ring-2 focus:ring-accentred-500 focus:border-accentred-500 bg-white text-base font-medium placeholder-gray-400" 
+                                   placeholder="Search leader by name or state...">
+                        </div>
+                        <!-- Role Filter -->
+                        <div class="relative font-sans">
+                            <label for="associate-filter" class="sr-only">Filter by Role Level</label>
+                            <select id="associate-filter" onchange="filterAssociates()" 
+                                    class="w-full px-4 py-3 border border-saffron-300 rounded-xl focus:ring-2 focus:ring-accentred-500 focus:border-accentred-500 bg-white text-base font-medium text-gray-700">
+                                <option value="all" data-translate="filter_all">All Leadership Roles</option>
+                                <option value="national" data-translate="filter_national">National Executives / Spokespersons</option>
+                                <option value="state" data-translate="filter_state">State / District Presidents</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mt-3 text-right font-sans">
+                        <span id="results-count" class="text-sm font-bold text-accentred-500 bg-white px-3 py-1 rounded-full border border-saffron-200">
+                            Showing all leaders
+                        </span>
+                    </div>
+                </div>
+
+                <!-- List Card Container -->
+                <div id="associates-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 font-sans">
+                    <!-- Associate cards render dynamically with JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Volunteer / Membership Section -->
+        <section id="contact" class="py-20 bg-gradient-to-br from-saffron-50 via-white to-orange-100 border-t border-saffron-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch font-sans">
+                    
+                    <!-- Left Pillar Information -->
+                    <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
+                        <div>
+                            <h2 class="text-base text-accentred-500 font-extrabold uppercase tracking-widest font-sans" data-translate="contact_mini">Contribute to the Cause</h2>
+                            <h3 class="text-3xl md:text-4xl font-extrabold font-traditional text-accentred-900 mt-2" data-translate="contact_title">Become a Defender of Sanatana Dharma</h3>
+                            <p class="content-text text-gray-700 mt-6" data-translate="contact_desc">
+                                Join our ranks today. Whether you want to work with students, lead community initiatives, offer legal services, or protect local heritage temples, we have active channels ready for your support.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 bg-accentred-500 rounded-lg text-white flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-map-location-dot"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-900" data-translate="contact_hq_label">National Headquarters</h4>
+                                    <p class="text-gray-600" data-translate="contact_hq_loc">New Delhi, India</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 bg-saffron-400 rounded-lg text-white flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-900" data-translate="contact_email_label">Official Communication</h4>
+                                    <p class="text-gray-600">contact@hindusena.org</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-saffron-200 shadow-sm">
+                            <h4 class="font-bold text-lg text-accentred-500 mb-2 font-traditional" data-translate="quick_statement_title">Quick Statement</h4>
+                            <p class="text-sm text-gray-600" data-translate="quick_statement_desc">
+                                Our registrations are processed and reviewed in compliance with organizational guidelines, guided under the direct command of Mr. Vishnu Gupta (Founder).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right Live Register Form -->
+                    <div class="lg:col-span-7 bg-white p-8 md:p-10 rounded-3xl border border-saffron-200 shadow-xl relative">
+                        <h3 class="text-2xl font-bold text-accentred-900 mb-6 font-traditional" data-translate="form_heading">Sena Volunteer Enrolment Form</h3>
+                        
+                        <form id="membershipForm" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-bold text-gray-700 mb-2" for="volunteer-name" data-translate="form_name">Full Name *</label>
+                                    <input type="text" id="volunteer-name" required 
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-accentred-500 focus:border-accentred-500 outline-none text-base" 
+                                           placeholder="Enter your name">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-gray-700 mb-2" for="volunteer-phone" data-translate="form_phone">Phone Number (WhatsApp) *</label>
+                                    <input type="tel" id="volunteer-phone" required 
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-accentred-500 focus:border-accentred-500 outline-none text-base" 
+                                           placeholder="Enter 10-digit number">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-bold text-gray-700 mb-2" for="volunteer-state" data-translate="form_state">State / UT *</label>
+                                    <select id="volunteer-state" required 
+                                            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-accentred-500 focus:border-accentred-500 outline-none text-base bg-white">
+                                        <option value="" disabled selected data-translate="form_select_state">Select Your State</option>
+                                        <option value="Delhi">Delhi</option>
+                                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                        <option value="Rajasthan">Rajasthan</option>
+                                        <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                        <option value="Gujarat">Gujarat</option>
+                                        <option value="Maharashtra">Maharashtra</option>
+                                        <option value="Tamil Nadu">Tamil Nadu</option>
+                                        <option value="Telangana">Telangana</option>
+                                        <option value="Kerala">Kerala</option>
+                                        <option value="West Bengal">West Bengal</option>
+                                        <option value="Bihar">Bihar</option>
+                                        <option value="Odisha">Odisha</option>
+                                        <option value="Tripura">Tripura</option>
+                                        <option value="Jammu & Kashmir">Jammu & Kashmir</option>
+                                        <option value="Jharkhand">Jharkhand</option>
+                                        <option value="Other">Other State</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-gray-700 mb-2" for="volunteer-wing" data-translate="form_wing">Sena Wing Choice *</label>
+                                    <select id="volunteer-wing" required 
+                                            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-accentred-500 focus:border-accentred-500 outline-none text-base bg-white">
+                                        <option value="" disabled selected data-translate="form_select_wing">Select Preferred Wing</option>
+                                        <option value="Main Hindu Sena">Main Hindu Sena</option>
+                                        <option value="Hindu Vidyarthi Sena (Students)">Hindu Vidyarthi Sena (Students)</option>
+                                        <option value="Hindu Yuva Sena (Youth)">Hindu Yuva Sena (Youth)</option>
+                                        <option value="Hindu Nari Sena (Women)">Hindu Nari Sena (Women)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2" for="volunteer-message" data-translate="form_message">Why do you want to join and how can you contribute?</label>
+                                <textarea id="volunteer-message" rows="4" 
+                                          class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-accentred-500 focus:border-accentred-500 outline-none text-base" 
+                                          placeholder="Express your ideas..."></textarea>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div class="flex items-center h-5">
+                                    <input id="terms" type="checkbox" required class="focus:ring-accentred-500 h-4 w-4 text-accentred-600 border-gray-300 rounded">
+                                </div>
+                                <div class="ml-3 text-sm">
+                                    <label for="terms" class="font-medium text-gray-700" data-translate="form_pledge">I solemnly pledge to honor the sovereignty of India and work dedicatedly for the welfare of the Hindu Community.</label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full bg-gradient-to-r from-saffron-400 to-accentred-500 hover:from-saffron-500 hover:to-accentred-700 text-white font-extrabold text-lg py-4 rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5" data-translate="form_submit">
+                                Submit Membership Enrolment
+                            </button>
+                        </form>
+
+                        <!-- Success Message Box -->
+                        <div id="form-success-box" class="hidden absolute inset-0 bg-white rounded-3xl p-8 md:p-12 flex flex-col justify-center items-center text-center space-y-6">
+                            <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-4xl">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <h4 class="text-3xl font-bold text-gray-900 font-traditional" data-translate="success_heading">Submission Received!</h4>
+                            <p class="text-gray-600 max-w-md text-lg font-sans">
+                                <span data-translate="success_body_1">Thank you,</span> <span id="filled-name" class="font-bold text-accentred-500"></span>, <span data-translate="success_body_2">for your dedication. A coordinator from your selected state wing will contact you soon on WhatsApp.</span>
+                            </p>
+                            <button onclick="resetForm()" class="bg-saffron-400 text-white font-bold px-6 py-2 rounded-xl hover:bg-saffron-500 transition-all" data-translate="success_btn">
+                                Fill Another Form
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer Section -->
+        <footer class="bg-gray-900 text-gray-300 pt-16 pb-12 border-t-4 border-accentred-500">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-12 font-sans">
+                
+                <div class="md:col-span-5 space-y-6">
+                    <div class="flex items-center space-x-3">
+                        <img class="h-14 w-14 rounded-full border border-saffron-400" 
+                             src="image_6dd425.png" 
+                             alt="Hindu Sena"
+                             onerror="this.onerror=null; this.src='https://placehold.co/100x100/FF9933/FFFFFF?text=🕉️+HS'">
+                        <div>
+                            <span class="font-traditional text-2xl font-extrabold text-saffron-400 tracking-wide block">हिन्दू सेना</span>
+                            <span class="text-xs uppercase tracking-widest text-gray-400 block -mt-1 font-sans" data-translate="footer_tag">Dharma protects those who protect it</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-base" data-translate="footer_desc">
+                        Organized in 2011 to promote the social, lawful, and constitutional interests of Hindu communities, safeguard historic heritage sites, and prevent any threat to Indian sovereignty.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-400 hover:text-saffron-400 hover:bg-gray-700 transition">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-400 hover:text-saffron-400 hover:bg-gray-700 transition">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-400 hover:text-saffron-400 hover:bg-gray-700 transition">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-400 hover:text-saffron-400 hover:bg-gray-700 transition">
+                            <i class="fa-brands fa-telegram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="md:col-span-3 space-y-4">
+                    <h4 class="text-saffron-400 font-bold uppercase tracking-wider text-lg font-traditional" data-translate="footer_nav_heading">Quick Navigation</h4>
+                    <ul class="space-y-2 font-sans text-sm">
+                        <li><a href="#about" class="hover:text-white transition" data-translate="nav_about">About Welfare Work</a></li>
+                        <li><a href="#introduction" class="hover:text-white transition" data-translate="nav_intro">Founder & Origin</a></li>
+                        <li><a href="#official-docs" class="hover:text-white transition" data-translate="nav_docs">Source Document (Hindu Sena.docx)</a></li>
+                        <li><a href="#wings" class="hover:text-white transition" data-translate="nav_wings">Organizational Wings</a></li>
+                        <li><a href="#objectives" class="hover:text-white transition" data-translate="nav_objectives">Directives & Goals</a></li>
+                        <li><a href="#campaigns" class="hover:text-white transition" data-translate="nav_campaigns">Vigilance Campaigns</a></li>
+                        <li><a href="#associates" class="hover:text-white transition" data-translate="nav_leaders">State Leadership Directory</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4 space-y-4 font-sans text-sm">
+                    <h4 class="text-saffron-400 font-bold uppercase tracking-wider text-lg font-traditional" data-translate="contact_hq_label">Headquarters & Desk</h4>
+                    <p class="text-gray-400" data-translate="footer_hq_text">
+                        Hindu Sena National Executive Office,<br>
+                        New Delhi, Pin Code - 110001, India.
+                    </p>
+                    <p class="text-[12px] text-gray-500" data-translate="footer_disclaimer">
+                        Disclaimer: This website content reflects the public outreach, organizational structure, constitutional objectives, and historical missions as set forth in <strong class="text-gray-400 font-semibold">Hindu Sena.docx</strong>.
+                    </p>
+                </div>
+                
+            </div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-gray-800 mt-12 pt-8 text-center text-sm text-gray-500 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p data-translate="footer_rights">© 2026 Hindu Sena. All Rights Reserved.</p>
+                <p data-translate="footer_footer_sub">Made for Unity, Social Welfare, and Traditional Preservation.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Web Application Logic -->
+    <script>
+        // Dictionary mapping values for seamless dynamic trilingual experiences (En, Hi, Gu)
+        const siteTranslations = {
+            en: {
+                sub_logo: "Hindu Sena National",
+                nav_about: "About",
+                nav_intro: "Introduction",
+                nav_docs: "Documents",
+                nav_wings: "Sena Wings",
+                nav_objectives: "Objectives",
+                nav_campaigns: "Campaigns",
+                nav_leaders: "Leadership",
+                nav_join_btn: "Join Us",
+                official_portal: "Official Portal of Hindu Sena",
+                hero_description: "Preserving, promoting, and protecting the rich cultural heritage, sovereign sanctity, and lawful interests of the Hindu community nationwide.",
+                hero_learn_more: "Learn More",
+                reference_doc_btn: "Reference Document",
+                about_mini: "Who We Are",
+                about_title: "About Hindu Sena",
+                about_card_1_title: "Our Core Welfare & Upliftment",
+                about_card_1_desc: "We are a Non-Profit Organization headquartered in New Delhi and with branches operating active welfare units across India, working persistently for the empowerment, unity, and educational upliftment of the Hindu Community.",
+                about_card_1_footer: "HEADQUARTERED IN NEW DELHI",
+                about_card_2_title: "Defense of Sovereignty",
+                about_card_2_desc: "Hindu Sena will highlight, protest, and pursue legally robust action against any person or entity causing harm to the sovereign borders, security, laws, and constitutional integrity of India and Sanatana Dharma.",
+                about_card_2_footer: "DEFENDING DHARMA & SOVEREIGNTY",
+                historical_heading: "Addressing Historical & Modern Challenges",
+                historical_desc: "We aim to raise vital historical and cultural awareness around the degradation of almost 40,000 Hindu Temples and systemic atrocities faced since the earliest foreign invasions. Simultaneously, we stand firmly opposed to Shariah law implementation, love jihad, Islamic extremism, and the Islamization of Indian societal constructs in any form.",
+                historical_support_btn: "Support Our Cause",
+                intro_mini: "Our Foundation",
+                intro_title: "Founded in 2011 by Mr. Vishnu Gupta",
+                intro_p1: "Hindu Sena was established in 2011 by esteemed Hindu Nationalist leader **Mr. Vishnu Gupta** with a core purpose: to challenge and oppose any activities objectionable to India's sacred heritage and Hindu religion.",
+                intro_p2: "We achieve these directives through purely constitutional means, utilizing legal representations, peaceful democratic protests, and continuous public activism to defend our roots.",
+                intro_quote: '"Protest is a sacred Constitutional Right of every Indian citizen, and we utilize it to guard our ancient civilization against modern threats."',
+                stat_1_title: "Inception Year",
+                stat_1_desc: "Formed as a national front to address crucial community welfare.",
+                stat_2_title: "State Presidents",
+                stat_2_desc: "Active structural presence across almost all states & territories.",
+                stat_3_title: "Temples Spotlighted",
+                stat_3_desc: "Advocacy to reclaim and reconstruct historic spaces.",
+                stat_4_title: "Specialized Wings",
+                stat_4_desc: "Dedicated youth, student, and women divisions.",
+                charter_label: "Official Source Charter",
+                charter_text: 'All information, core mandates, national associate list, and official state leader designations displayed on this portal are directly compiled from the verified organization file "Hindu Sena.docx".',
+                charter_button: "Request Verification Desk",
+                wings_mini: "Our Verticals",
+                wings_title: "Dedicated Volunteers Wings",
+                wings_sub: "Empowering every section of our community with customized focus, leadership, and resources.",
+                wing_1_title: "Students' Wing",
+                wing_1_tag: "Hindu Vidyarthi Sena",
+                wing_1_desc: "Fostering cultural pride, ethical awareness, and student support structures in institutions across India. Helping students connect with their timeless heritage.",
+                wing_1_join: "Join Vidyarthi Sena",
+                wing_2_title: "Youth Wing",
+                wing_2_tag: "Hindu Yuva Sena",
+                wing_2_desc: "Forming the vanguard of active societal service, community protection, sports coordination, and robust legal/social advocacy in every locality.",
+                wing_2_join: "Join Yuva Sena",
+                wing_3_title: "Women's Wing",
+                wing_3_tag: "Hindu Nari Sena",
+                wing_3_desc: "Driving home-front cultural preservation, educational welfare, self-defense learning, and direct assistance groups for underprivileged women.",
+                wing_3_join: "Join Nari Sena",
+                obj_mini: "Our Directives",
+                obj_title: "Key Objectives",
+                obj_1_title: "Unity over Caste",
+                obj_1_desc: "To uplift the Hindu Community, resolutely ignoring historical caste divisions, unifying all as \"ONE\" singular, robust Hindu Sena.",
+                obj_2_title: "Raise Legal Objection",
+                obj_2_desc: "Object and organize democratic protests against any public or private activities, content, or actions that insult Hindu and Indian Heritage.",
+                obj_3_title: "Take Judicial Measures",
+                obj_3_desc: "Mobilize our core legal cell to take robust court and law enforcement action against anti-constitutional, discriminatory, or offensive campaigns.",
+                obj_4_title: "Spread Sanatana Dharma",
+                obj_4_desc: "Increase fundamental spiritual awareness, scientific validation, and philosophical teachings of Sanatana Dharma amongst local citizens.",
+                obj_5_title: "Cow Protection (Gau Seva)",
+                obj_5_desc: "Prevent illegal animal transport, support local cow shelters (Gaushalas), and lobby for strict enforcement of cow welfare rules across the nation.",
+                obj_6_title: "Dharmik Culture Promotion",
+                obj_6_desc: "Actively fund and promote traditional, spiritual practices, local temple festivals, custom rituals, and Vedic education programs in rural communities.",
+                
+                campaigns_mini: "Current Challenges",
+                campaigns_title: "Special Awareness Campaigns",
+                campaigns_sub: "Active public programs and legal awareness forums launched to educate and protect our families and lands.",
+                love_jihad_title: "Love Jihad Awareness",
+                love_jihad_desc: "Conducting public awareness drives, helpline setups, and legal protection counseling to prevent fraudulent, coercive, or identity-hiding marriages aimed at forced religious conversions.",
+                land_jihad_title: "Land Jihad Vigilance",
+                land_jihad_desc: "Advocating for strict land laws, identifying illegal encroachments on public spaces, forest lands, and near historic heritage temples, and seeking judicial remedies against systematic demographic alterations.",
+                campaign_support_btn: "Report an Incident",
+
+                leaders_mini: "Our Backbone",
+                leaders_title: "Hindu Sena Leaders & Associates",
+                leaders_sub: "Our National Executives and Dedicated State Presidents steering structural development throughout India (transcribed from Hindu Sena.docx).",
+                filter_all: "All Leadership Roles",
+                filter_national: "National Executives",
+                filter_state: "State / District Presidents",
+                contact_mini: "Contribute to the Cause",
+                contact_title: "Become a Defender of Sanatana Dharma",
+                contact_desc: "Join our ranks today. Whether you want to work with students, lead community initiatives, offer legal services, or protect local heritage temples, we have active channels ready for your support.",
+                contact_hq_label: "National Headquarters",
+                contact_hq_loc: "New Delhi, India",
+                contact_email_label: "Official Communication",
+                quick_statement_title: "Quick Statement",
+                quick_statement_desc: "Our registrations are processed and reviewed in compliance with organizational guidelines, guided under the direct command of Mr. Vishnu Gupta (Founder).",
+                form_heading: "Sena Volunteer Enrolment Form",
+                form_name: "Full Name *",
+                form_phone: "Phone Number (WhatsApp) *",
+                form_state: "State / UT *",
+                form_select_state: "Select Your State",
+                form_wing: "Sena Wing Choice *",
+                form_select_wing: "Select Preferred Wing",
+                form_message: "Why do you want to join and how can you contribute?",
+                form_pledge: "I solemnly pledge to honor the sovereignty of India and work dedicatedly for the welfare of the Hindu Community.",
+                form_submit: "Submit Membership Enrolment",
+                success_heading: "Submission Received!",
+                success_body_1: "Thank you,",
+                success_body_2: "for your dedication. A coordinator from your selected state wing will contact you soon on WhatsApp.",
+                success_btn: "Fill Another Form",
+                footer_tag: "Dharma protects those who protect it",
+                footer_desc: "Organized in 2011 to promote the social, lawful, and constitutional interests of Hindu communities, safeguard historic heritage sites, and prevent any threat to Indian sovereignty.",
+                footer_nav_heading: "Quick Navigation",
+                footer_hq_text: "Hindu Sena National Executive Office, New Delhi, Pin Code - 110001, India.",
+                footer_disclaimer: 'Disclaimer: This website content reflects the public outreach, organizational structure, constitutional objectives, and historical missions as set forth in Hindu Sena.docx.',
+                footer_rights: "© 2026 Hindu Sena. All Rights Reserved.",
+                footer_footer_sub: "Made for Unity, Social Welfare, and Traditional Preservation."
+            },
+            hi: {
+                sub_logo: "हिन्दू सेना राष्ट्रीय",
+                nav_about: "परिचय",
+                nav_intro: "संस्थापक",
+                nav_docs: "दस्तावेज़",
+                nav_wings: "सेना विंग्स",
+                nav_objectives: "उद्देश्य",
+                nav_campaigns: "अभियान",
+                nav_leaders: "नेतृत्व सूची",
+                nav_join_btn: "जुड़ें",
+                official_portal: "हिन्दू सेना का आधिकारिक पोर्टल",
+                hero_description: "देशभर में हिंदू समुदाय की समृद्ध सांस्कृतिक विरासत, संप्रभु पवित्रता और कानूनी हितों का संरक्षण, संवर्धन और रक्षा करना।",
+                hero_learn_more: "और जानें",
+                reference_doc_btn: "संदर्भ दस्तावेज",
+                about_mini: "हम कौन हैं",
+                about_title: "हिन्दू सेना के बारे में",
+                about_card_1_title: "हमारा मुख्य कल्याण और उत्थान",
+                about_card_1_desc: "हम नई दिल्ली में मुख्यालय वाली एक गैर-लाभकारी संस्था हैं, जो पूरे भारत में सक्रिय कल्याणकारी इकाइयों के माध्यम से हिंदू समुदाय के सशक्तिकरण, एकता और शैक्षणिक उत्थान के लिए लगातार काम कर रही है।",
+                about_card_1_footer: "मुख्यालय: नई दिल्ली",
+                about_card_2_title: "संप्रभुता की रक्षा",
+                about_card_2_desc: "हिन्दू सेना भारत की संप्रभु सीमाओं, सुरक्षा, कानूनों और संवैधानिक अखंडता तथा सनातन धर्म को नुकसान पहुंचाने वाले किसी भी व्यक्ति या संस्था के खिलाफ कानूनी कार्रवाई और लोकतांत्रिक विरोध करेगी।",
+                about_card_2_footer: "धर्म और संप्रभुता की रक्षा",
+                historical_heading: "ऐतिहासिक और आधुनिक चुनौतियों का समाधान",
+                historical_desc: "हमारा उद्देश्य विदेशी आक्रमणों के समय से नष्ट किए गए लगभग 40,000 हिंदू मंदिरों और हिंदुओं पर हुए अत्याचारों के बारे में ऐतिहासिक जागरूकता बढ़ाना है। साथ ही हम शरिया कानून, लव जिहाद, इस्लामी चरमपंथ और समाज के इस्लामीकरण के सख्त खिलाफ हैं।",
+                historical_support_btn: "हमारे अभियान का समर्थन करें",
+                intro_mini: "हमारी नींव",
+                intro_title: "2011 में हिंदू राष्ट्रवादी नेता श्री विष्णु गुप्ता द्वारा स्थापित",
+                intro_p1: "हिन्दू सेना की स्थापना 2011 में सम्मानित हिंदू राष्ट्रवादी नेता **श्री विष्णु गुप्ता** द्वारा एक मुख्य उद्देश्य के साथ की गई थी: भारत की मूल्यवान विरासत और हिंदू धर्म के खिलाफ आपत्तिजनक गतिविधियों का कड़ा विरोध करना।",
+                intro_p2: "हम इन निर्देशों को विशुद्ध रूप से संवैधानिक साधनों, कानूनी अभ्यावेदन, शांतिपूर्ण विरोध प्रदर्शनों और निरंतर सार्वजनिक सक्रियता के माध्यम से प्राप्त करते हैं।",
+                intro_quote: '"विरोध करना भारत के प्रत्येक नागरिक का एक पवित्र संवैधानिक अधिकार है, और हम इसका उपयोग आधुनिक खतरों से अपनी प्राचीन सभ्यता की रक्षा के लिए करते हैं।"',
+                stat_1_title: "स्थापना वर्ष",
+                stat_1_desc: "हिंदू कल्याण और समुदाय की सेवा हेतु राष्ट्रीय स्तर पर गठित।",
+                stat_2_title: "राज्य अध्यक्ष",
+                stat_2_desc: "लगभग सभी राज्यों और केंद्र शासित प्रदेशों में सक्रिय संगठनात्मक उपस्थिति।",
+                stat_3_title: "मंदिरों पर ध्यान",
+                stat_3_desc: "ऐतिहासिक और सांस्कृतिक धरोहरों को पुनः प्राप्त करने की मुहिम।",
+                stat_4_title: "विशेष विंग्स",
+                stat_4_desc: "युवा, छात्र और महिला कल्याण के लिए समर्पित प्रभाग।",
+                charter_label: "आधिकारिक स्रोत चार्टर",
+                charter_text: 'इस पोर्टल पर प्रदर्शित सभी जानकारी, मुख्य जनादेश, राष्ट्रीय सहयोगियों की सूची और आधिकारिक राज्य नेताओं के पद सीधे सत्यापित संगठन फाइल "Hindu Sena.docx" से संकलित किए गए हैं।',
+                charter_button: "सत्यापन डेस्क से अनुरोध करें",
+                wings_mini: "हमारे विभाग",
+                wings_title: "समर्पित स्वयंसेवक विंग्स",
+                wings_sub: "अनुकूलित ध्यान, नेतृत्व और संसाधनों के साथ हमारे समाज के हर वर्ग को सशक्त बनाना।",
+                wing_1_title: "छात्र विंग",
+                wing_1_tag: "हिन्दू विद्यार्थी सेना",
+                wing_1_desc: "भारत भर के शैक्षणिक संस्थानों में सांस्कृतिक गौरव, नैतिक जागरूकता और छात्र सहायता संरचनाओं को बढ़ावा देना।",
+                wing_1_join: "विद्यार्थी सेना से जुड़ें",
+                wing_2_title: "युवा विंग",
+                wing_2_tag: "हिन्दू युवा सेना",
+                wing_2_desc: "हर इलाके में सक्रिय सामाजिक सेवा, समुदाय की सुरक्षा, खेल समन्वय और मजबूत कानूनी/सामाजिक वकालत का नेतृत्व करना।",
+                wing_2_join: "युवा सेना से जुड़ें",
+                wing_3_title: "महिला विंग",
+                wing_3_tag: "हिन्दू नारी सेना",
+                wing_3_desc: "सांस्कृतिक संरक्षण, शैक्षिक कल्याण, आत्मरक्षा प्रशिक्षण और वंचित महिलाओं के लिए प्रत्यक्ष सहायता समूहों का संचालन करना।",
+                wing_3_join: "नारी सेना से जुड़ें",
+                obj_mini: "हमारे निर्देश",
+                obj_title: "मुख्य उद्देश्य",
+                obj_1_title: "जातिवाद से ऊपर एकता",
+                obj_1_desc: "ऐतिहासिक जातिगत विभाजनों को पूरी तरह से नकारते हुए, सभी को \"एक\" हिंदू सेना के रूप में एकीकृत और सशक्त बनाना।",
+                obj_2_title: "कानूनी आपत्ति उठाना",
+                obj_2_desc: "हिंदू और भारतीय विरासत का अपमान करने वाली किसी भी गतिविधि, सामग्री या कार्यों के खिलाफ लोकतांत्रिक विरोध दर्ज करना।",
+                obj_3_title: "न्यायिक उपाय करना",
+                obj_3_desc: "राष्ट्र-विरोधी, भेदभावपूर्ण या अपमानजनक अभियानों के खिलाफ त्वरित कानूनी और पुलिस कार्रवाई शुरू करना।",
+                obj_4_title: "सनातन धर्म का प्रसार",
+                obj_4_desc: "स्थानीय नागरिकों के बीच सनातन धर्म की वैज्ञानिक प्रामाणिकता, आध्यात्मिक चेतना और दार्शनिक शिक्षाओं को बढ़ावा देना।",
+                obj_5_title: "गौ रक्षा (गौ सेवा)",
+                obj_5_desc: "अवैध पशु परिवहन को रोकना, स्थानीय गौशालाओं का समर्थन करना और सख्त कानून प्रवर्तन के लिए आवाज उठाना।",
+                obj_6_title: "धार्मिक संस्कृति को बढ़ावा",
+                obj_6_desc: "पारंपरिक आध्यात्मिक प्रथाओं, स्थानीय मंदिर उत्सवों और ग्रामीण क्षेत्रों में वैदिक शिक्षा कार्यक्रमों को सक्रिय रूप से बढ़ावा देना।",
+                
+                campaigns_mini: "सामयिक चुनौतियाँ",
+                campaigns_title: "विशेष जागरूकता अभियान",
+                campaigns_sub: "हमारे परिवारों और भूमि की सुरक्षा तथा शिक्षा के लिए शुरू किए गए सक्रिय सार्वजनिक कार्यक्रम।",
+                love_jihad_title: "लव जिहाद जागरूकता",
+                love_jihad_desc: "जबरन धर्म परिवर्तन के उद्देश्य से किए जाने वाले धोखेबाज, छद्मवेषी या बलपूर्वक विवाहों को रोकने के लिए जन जागरूकता अभियान, हेल्पलाइन और कानूनी सुरक्षा परामर्श का संचालन।",
+                land_jihad_title: "लैंड जिहाद सतर्कता",
+                land_jihad_desc: "सरकारी और वन भूमि, सार्वजनिक स्थलों और ऐतिहासिक धरोहर मंदिरों के पास अवैध कब्जों की पहचान करना, सख्त भूमि कानूनों की मांग करना और जनसांख्यिकीय बदलावों के खिलाफ कानूनी उपाय खोजना।",
+                campaign_support_btn: "घटना की रिपोर्ट करें",
+
+                leaders_mini: "हमारा आधार",
+                leaders_title: "हिन्दू सेना के पदाधिकारी और सहयोगी",
+                leaders_sub: "हमारे राष्ट्रीय पदाधिकारी और समर्पित राज्य अध्यक्ष पूरे भारत में संगठनात्मक विकास का नेतृत्व कर रहे हैं (Hindu Sena.docx से संकलित)।",
+                filter_all: "सभी नेतृत्व भूमिकाएँ",
+                filter_national: "राष्ट्रीय कार्यकारिणी",
+                filter_state: "राज्य / जिला अध्यक्ष",
+                contact_mini: "धर्म सेवा में योगदान",
+                contact_title: "सनातन धर्म के रक्षक बनें",
+                contact_desc: "आज ही हमारे साथ जुड़ें। चाहे आप छात्रों के साथ काम करना चाहते हों, सामुदायिक पहल का नेतृत्व करना चाहते हों, कानूनी सेवाएं देना चाहते हों या स्थानीय मंदिरों की रक्षा करना चाहते हों, हमारे द्वार खुले हैं।",
+                contact_hq_label: "राष्ट्रीय मुख्यालय",
+                contact_hq_loc: "नई दिल्ली, भारत",
+                contact_email_label: "आधिकारिक संचार",
+                quick_statement_title: "त्वरित वक्तव्य",
+                quick_statement_desc: "हमारे पंजीकरण संगठनात्मक दिशानिर्देशों के अनुपालन में संसाधित किए जाते हैं, जिसका मार्गदर्शन संस्थापक श्री विष्णु गुप्ता द्वारा किया जाता है।",
+                form_heading: "Sena स्वयंसेवक नामांकन फॉर्म",
+                form_name: "पूरा नाम *",
+                form_phone: "फ़ोन नंबर (व्हाट्सएप) *",
+                form_state: "राज्य / केंद्र शासित प्रदेश *",
+                form_select_state: "अपना राज्य चुनें",
+                form_wing: "पसंदीदा विंग का चयन *",
+                form_select_wing: "पसंदीदा विंग चुनें",
+                form_message: "आप क्यों जुड़ना चाहते हैं और आप कैसे योगदान दे सकते हैं?",
+                form_pledge: "मैं पूरी निष्ठा से भारत की संप्रभुता का सम्मान करने और हिंदू समुदाय के कल्याण के लिए समर्पित रूप से काम करने की प्रतिज्ञा करता हूं।",
+                form_submit: "सदस्यता नामांकन सबमिट करें",
+                success_heading: "नामांकन प्राप्त हुआ!",
+                success_body_1: "धन्यवाद,",
+                success_body_2: "आपके समर्पण के लिए। आपके चयनित राज्य विंग का एक समन्वयक जल्द ही व्हाट्सएप पर आपसे संपर्क करेगा।",
+                success_btn: "दूसरा फॉर्म भरें",
+                footer_tag: "धर्मो रक्षति रक्षितः",
+                footer_desc: "हिंदू समुदायों के सामाजिक, कानूनी और संवैधानिक हितों को बढ़ावा देने, ऐतिहासिक विरासत स्थलों की रक्षा करने और भारतीय संप्रभुता को किसी भी खतरे से बचाने के लिए 2011 में संगठित किया गया था।",
+                footer_nav_heading: "त्वरित नेविगेशन",
+                footer_hq_text: "हिन्दू सेना राष्ट्रीय कार्यकारी कार्यालय, नई दिल्ली, पिन कोड - 110001, भारत।",
+                footer_disclaimer: 'अस्वीकरण: इस वेबसाइट की सामग्री "Hindu Sena.docx" में दिए गए सार्वजनिक संपर्क, संगठनात्मक ढांचे, संवैधानिक उद्देश्यों और ऐतिहासिक मिशनों को दर्शाती है।',
+                footer_rights: "© 2026 हिन्दू सेना। सर्वाधिकार सुरक्षित।",
+                footer_footer_sub: "एकता, सामाजिक कल्याण और पारंपरिक संरक्षण के लिए समर्पित।"
+            },
+            gu: {
+                sub_logo: "હિન્દુ સેના રાષ્ટ્રીય",
+                nav_about: "પરિચય",
+                nav_intro: "સ્થાપક",
+                nav_docs: "દસ્તાવેજો",
+                nav_wings: "સેના વિંગ્સ",
+                nav_objectives: "ઉદ્દેશ્યો",
+                nav_campaigns: "અભિયાન",
+                nav_leaders: "નેતૃત્વ યાદી",
+                nav_join_btn: "જોડાઓ",
+                official_portal: "હિન્દુ સેનાનું સત્તાવાર પોર્ટલ",
+                hero_description: "દેશભરમાં હિન્દુ સમુદાયની સમૃદ્ધ સાંસ્કૃતિક વિરાસત, સાર્વભૌમ પવિત્રતા અને કાયદાકીય હિતોનું સંરક્ષણ, સંવર્ધન અને રક્ષણ કરવું.",
+                hero_learn_more: "વધુ જાણો",
+                reference_doc_btn: "સંદર્ભ દસ્તાવેજ",
+                about_mini: "આપણે કોણ છીએ",
+                about_title: "હિન્દુ સેના વિશે",
+                about_card_1_title: "આપણું મુખ્ય કલ્યાણ અને ઉત્થાન",
+                about_card_1_desc: "અમે નવી દિલ્હીમાં મુખ્ય મથક ધરાવતી બિન-લાભકારી સંસ્થા છીએ, જે સમગ્ર ભારતમાં સક્રિય કલ્યાણકારી એકમો દ્વારા હિન્દુ સમુદાયના સશક્તિકરણ, એકતા અને શૈક્ષણિક ઉત્થાન માટે સતત કામ કરી રહી છે.",
+                about_card_1_footer: "મુખ્ય મથક: નવી દિલ્હી",
+                about_card_2_title: "સાર્વભૌમત્વનું રક્ષણ",
+                about_card_2_desc: "હિન્દુ સેના ભારતીય સાર્વભૌમ સરહદો, સુરક્ષા, કાયદાઓ અને બંધારણીય અખંડિતતા તેમજ સનાતન ધર્મને નુકસાન પહોંચાડતી કોઈપણ વ્યક્તિ કે સંસ્થા વિરુદ્ધ કાયદાકીય કાર્યવાહી અને લોકતાંત્રિક વિરોધ કરશે.",
+                about_card_2_footer: "ધર્મ અને સાર્વભૌમત્વનું રક્ષણ",
+                historical_heading: "ઐતિહાસિક અને આધુનિક પડકારોનો ઉકેલ",
+                historical_desc: "અમારો ઉદ્દેશ્ય વિદેશી આક્રમણોના સમયથી નષ્ટ કરાયેલા આશરે ૪૦,૦૦૦ હિન્દુ મંદિરો અને હિન્દુઓ પર થયેલા અત્યાચારો વિશે ઐતિહાસિક જાગૃતિ લાવવાનો છે. સાથે જ અમે શરિયા કાયદો, લવ જેહાદ, ઇસ્લામિક ઉગ્રવાદ અને સમાજના ઇસ્લામીકરણના સખત વિરોધી છીએ.",
+                historical_support_btn: "અમારા અભિયાનને સમર્થન આપો",
+                intro_mini: "આપણો પાયો",
+                intro_title: "૨૦૧૧ માં હિન્દુ રાષ્ટ્રવાદી નેતા શ્રી વિષ્ણુ ગુપ્તા દ્વારા સ્થાપિત",
+                intro_p1: "હિન્દુ સેનાની સ્થાપના ૨૦૧૧ માં આદરણીય હિન્દુ રાષ્ટ્રવાદી નેતા **શ્રી વિષ્ણુ ગુપ્તા** દ્વારા એક મુખ્ય ઉદ્દેશ્ય સાથે કરવામાં આવી હતી: ભારતની મૂલ્યવાન વિરાસત અને હિન્દુ ધર્મ વિરુદ્ધની વાંધાજનક પ્રવૃત્તિઓનો સખત વિરોધ કરવો.",
+                intro_p2: "અમે આ નિર્દેશોને સંપૂર્ણપણે બંધારણીય માધ્યમો, કાયદાકીય રજૂઆતો, શાંતિપૂર્ણ વિરોધ પ્રદર્શનો અને સતત જાહેર સક્રિયતા દ્વારા પ્રાપ્ત કરીએ છીએ.",
+                intro_quote: '"વિરોધ કરવો એ ભારતના દરેક નાગરિકનો પવિત્ર બંધારણીય અધિકાર છે, અને અમે તેનો ઉપયોગ આધુનિક અસરોથી આપણી પ્રાચીન સભ્યતાના રક્ષણ માટે કરીએ છીએ."',
+                stat_1_title: "સ્થાપના વર્ષ",
+                stat_1_desc: "હિન્દુ કલ્યાણ અને સમુદાયની સેવા માટે રાષ્ટ્રીય સ્તરે રચાયેલ.",
+                stat_2_title: "રાજ્ય પ્રમુખ",
+                stat_2_desc: "લગભગ તમામ રાજ્યો અને કેન્દ્રશાસિત પ્રદેશોમાં સક્રિય સંગઠનાત્મક હાજરી.",
+                stat_3_title: "મંદિરો પર ધ્યાન",
+                stat_3_desc: "ઐતિહાસિક અને સાંસ્કૃતિક વારસાને પુનઃ પ્રાપ્ત કરવાની ઝુંબેશ.",
+                stat_4_title: "ખાસ વિંગ્સ",
+                stat_4_desc: "યુવા, વિદ્યાર્થી અને મહિલા કલ્યાણ માટે સમર્પિત પ્રભાગ.",
+                charter_label: "સત્તાવાર સ્ત્રોત ચાર્ટર",
+                charter_text: 'આ પોર્ટલ પર પ્રદર્શિત તમામ માહિતી, મુખ્ય જનાદેશ, રાષ્ટ્રીય સહયોગીઓની યાદી અને સત્તાવાર રાજ્ય નેતાઓનું પ્રતિનિધિત્વ સીધા જ સત્યાપિત સંગઠન ફાઇલ "Hindu Sena.docx" માંથી સંકલિત કરવામાં આવ્યા છે.',
+                charter_button: "સત્યાપન ડેસ્કથી વિનંતી કરો",
+                wings_mini: "અમારા વિભાગો",
+                wings_title: "સમર્પિત સ્વયંસેવક વિંગ્સ",
+                wings_sub: "અનુકૂળ ધ્યાન, નેતૃત્વ અને સંસાધનો સાથે અમારા સમાજના દરેક વર્ગને સશક્ત બનાવવો.",
+                wing_1_title: "વિદ્યાર્થી વિંગ",
+                wing_1_tag: "હિન્દુ વિદ્યાર્થી સેના",
+                wing_1_desc: "ભારતભરની શૈક્ષણિક સંસ્થાઓમાં સાંસ્કૃતિક ગૌરવ, નૈતિક જાગૃતિ અને વિદ્યાર્થી સહાય માળખાને પ્રોત્સાહન આપવું.",
+                wing_1_join: "વિદ્યાર્થી સેના સાથે જોડાઓ",
+                wing_2_title: "યુવા વિંગ",
+                wing_2_tag: "હિન્દુ યુવા સેના",
+                wing_2_desc: "દરેક વિસ્તારમાં સક્રિય સામાજિક સેવા, સમુદાયની સુરક્ષા, રમતગમત સંકલન અને મજબૂત કાયદાકીય/સામાજિક હિમાયતનું નેતૃત્વ કરવું.",
+                wing_2_join: "યુવા સેના સાથે જોડાઓ",
+                wing_3_title: "મહિલા વિંગ",
+                wing_3_tag: "હિન્દુ નારી સેના",
+                wing_3_desc: "સાંસ્કૃતિક સંરક્ષણ, શૈક્ષણિક કલ્યાણ, આત્મરક્ષણ તાલીમ અને વંચિત મહિલાઓ માટે પ્રત્યક્ષ સહાય જૂથોનું સંચાલન કરવું.",
+                wing_3_join: "નારી સેના સાથે જોડાઓ",
+                obj_mini: "અમારા નિર્દેશો",
+                obj_title: "મુખ્ય ઉદ્દેશ્યો",
+                obj_1_title: "જ્ઞાતિવાદથી ઉપર એકતા",
+                obj_1_desc: "ઐતિહાસિક જ્ઞાતિ આધારિત વિભાજનોને સંપૂર્ણપણે નકારીને, તમામને \"એક\" હિન્દુ સેના તરીકે એકીકૃત અને સશક્ત બનાવવા.",
+                obj_2_title: "કાયદાકીય વાંધો ઉઠાવવો",
+                obj_2_desc: "હિન્દુ અને ભારતીય વારસાનું અપમાન કરતી કોઈપણ પ્રવૃત્તિ, સામગ્રી કે કાર્યો વિરુદ્ધ લોકતાંત્રિક વિરોધ નોંધાવવો.",
+                obj_3_title: "ન્યાયિક પગલાં લેવા",
+                obj_3_desc: "રાષ્ટ્ર-વિરોધી, પક્ષપાતી અથવા અપમાનજનક ઝુંબેશો વિરુદ્ધ ઝડપી કાયદાકીય અને પોલીસ કાર્યવાહી શરૂ કરવી.",
+                obj_4_title: "સનાતન ધર્મનો પ્રસાર",
+                obj_4_desc: "સ્થાનિક નાગરિકો વચ્ચે સનાતન ધર્મની વૈજ્ઞાનિક પ્રમાણિકતા, આધ્યાત્મિક ચેતના અને દાર્શનિક શિક્ષણને પ્રોત્સાહન આપવું.",
+                obj_5_title: "ગૌ રક્ષા (ગૌ સેવા)",
+                obj_5_desc: "ગેરકાયદેસર પશુ પરિવહનને રોકવું, સ્થાનિક ગૌશાળાઓને ટેકો આપવો અને કાયદાના ચુસ્ત અમલીકરણ માટે અવાજ ઉઠાવવો.",
+                obj_6_title: "ધાર્મિક સંસ્કૃતિને પ્રોત્સાહન",
+                obj_6_desc: "પરંપરાગત આધ્યાત્મિક પ્રથાઓ, સ્થાનિક મંદિર ઉત્સવો અને ગ્રામીણ વિસ્તારોમાં વૈદિક શિક્ષણ કાર્યક્રમોને સક્રિયપણે પ્રોત્સાહન આપવું.",
+                
+                campaigns_mini: "વર્તમાન પડકારો",
+                campaigns_title: "વિશેષ જાગૃતિ અભિયાનો",
+                campaigns_sub: "આપણા પરિવારો અને જમીનની સુરક્ષા તેમજ શિક્ષણ માટે શરૂ કરાયેલા સક્રિય જાહેર કાર્યક્રમો.",
+                love_jihad_title: "લવ જેહાદ જાગૃતિ",
+                love_jihad_desc: "બળજબરીથી ધર્મ પરિવર્તનના હેતુથી કરવામાં આવતા છેતરપિંડીના લગ્નોને અટકાવવા માટે જનજાગૃતિ અભિયાન, હેલ્પલાઇન અને કાયદાકીય સુરક્ષા માર્ગદર્શનનું સંચાલન.",
+                land_jihad_title: "લેન્ડ જેહાદ સતર્કતા",
+                land_jihad_desc: "સરકારી અને વન જમીન, જાહેર સ્થળો અને ઐતિહાસિક વિરાસત મંદિરોની આસપાસ થતા ગેરકાયદેસર દબાણોને ઓળખવા, કડક જમીન કાયદાની માંગ કરવી અને કાયદાકીય પગલાં લેવા.",
+                campaign_support_btn: "ઘટનાની જાણ કરો",
+
+                leaders_mini: "આપણો આધાર",
+                leaders_title: "હિન્દુ સેનાના પદાધિકારીઓ અને સહયોગીઓ",
+                leaders_sub: "અમારા રાષ્ટ્રીય પદાધિકારીઓ અને સમર્પિત રાજ્ય પ્રમુખો સમગ્ર ભારતમાં સંગઠનાત્મક વિકાસનું નેતૃત્વ કરી રહ્યા છે (Hindu Sena.docx માંથી સંકલિત).",
+                filter_all: "તમામ નેતૃત્વ ભૂમિકાઓ",
+                filter_national: "રાષ્ટ્રીય કારોબારી",
+                filter_state: "રાજ્ય / જિલ્લા પ્રમુખ",
+                contact_mini: "ધર્મ સેવામાં યોગદાન",
+                contact_title: "સનાતન ધર્મના રક્ષક બનો",
+                contact_desc: "આજે જ અમારી સાથે જોડાઓ. ભલે તમે વિદ્યાર્થીઓ સાથે કામ કરવા માંગતા હોવ, સામુદાયિક પહેલનું નેતૃત્વ કરવા માંગતા હોવ, કાયદાકીય સેવાઓ આપવા માંગતા હોવ અથવા સ્થાનિક મંદિરોની રક્ષા કરવા માંગતા હોવ, અમારા દ્વાર ખુલ્લા છે.",
+                contact_hq_label: "રાષ્ટ્રીય મુખ્ય મથક",
+                contact_hq_loc: "નવી દિલ્હી, ભારત",
+                contact_email_label: "સત્તાવાર સંચાર",
+                quick_statement_title: "ઝડપી નિવેદન",
+                quick_statement_desc: "અમારા રજીસ્ટ્રેશન સંગઠનાત્મક માર્ગદર્શિકાના પાલનમાં પ્રક્રિયા કરવામાં આવે છે, જેનું માર્ગદર્શન સ્થાપક શ્રી વિષ્ણુ ગુપ્તા દ્વારા કરવામાં આવે છે.",
+                form_heading: "સેના સ્વયંસેવક નોંધણી ફોર્મ",
+                form_name: "પૂરું નામ *",
+                form_phone: "ફોન નંબર (વોટ્સએપ) *",
+                form_state: "રાજ્ય / કેન્દ્રશાસિત પ્રદેશ *",
+                form_select_state: "તમારું રાજ્ય પસંદ કરો",
+                form_wing: "પસંદગીનું વિંગ *",
+                form_select_wing: "પસંદગીનું વિંગ પસંદ કરો",
+                form_message: "તમે શા માટે જોડાવા માંગો છો અને તમે કેવી રીતે યોગદાન આપી શકો છો?",
+                form_pledge: "હું પૂરી નિષ્ઠાથી ભારતના સાર્વભૌમત્વનું સન્માન કરવા અને હિન્દુ સમુદાયના કલ્યાણ માટે સમર્પિત રીતે કામ કરવાની પ્રતિજ્ઞા લઉં છું.",
+                form_submit: "સભ્યપદ નોંધણી સબમિટ કરો",
+                success_heading: "નોંધણી પ્રાપ્ત થઈ!",
+                success_body_1: "આભાર,",
+                success_body_2: "તમારા સમર્પણ માટે. તમારા પસંદ કરેલા રાજ્ય વિંગના સંયોજક ટૂંક સમયમાં વોટ્સએપ પર તમારો સંપર્ક કરશે.",
+                success_btn: "બીજું ફોર્મ ભરો",
+                footer_tag: "ધર્મો રક્ષતિ રક્ષિતઃ",
+                footer_desc: "હિન્દુ સમુદાયોના સામાજિક, કાયદાકીય અને બંધારણીય હિતોને પ્રોત્સાહન આપવા, ઐતિહાસિક વારસાના સ્થળોની રક્ષા કરવા અને ભારતીય સાર્વભૌમત્વને કોઈપણ જોખમથી બચાવવા માટે ૨૦૧૧ માં સંગઠિત કરવામાં આવ્યું હતું.",
+                footer_nav_heading: "ઝડપી નેવિગેશન",
+                footer_hq_text: "હિન્દુ સેના રાષ્ટ્રીય કાર્યાલય, નવી દિલ્હી, પિન કોડ - 110001, ભારત.",
+                footer_disclaimer: 'અસ્વીકરણ: આ વેબસાઇટની સામગ્રી "Hindu Sena.docx" માં આપેલા જાહેર સંપર્ક, સંગઠનાત્મક માળખા, બંધારણીય ઉદ્દેશ્યો અને ઐતિહાસિક મિશનને પ્રતિબિંબિત કરે છે.',
+                footer_rights: "© 2026 હિન્દુ સેના. સર્વાધિકાર સુરક્ષિત.",
+                footer_footer_sub: "એકતા, સામાજિક કલ્યાણ અને પરંપરાગત સંરક્ષણ માટે સમર્પિત."
+            }
+        };
+
+        // Data containing all the associates provided in user prompt
+        const associatesData = [
+            { name: "Mr. Vishnu Gupta", name_hi: "श्री विष्णु गुप्ता", name_gu: "શ્રી વિષ્ણુ ગુપ્તા", title: "National President & Founder", title_hi: "राष्ट्रीय अध्यक्ष एवं संस्थापक", title_gu: "રાષ્ટ્રીય પ્રમુખ અને સ્થાપક", location: "New Delhi (HQ)", location_hi: "नई दिल्ली (मुख्यालय)", location_gu: "નવી દિલ્હી (મુખ્ય મથક)", category: "national" },
+            { name: "Mr. Prem Verma", name_hi: "श्री प्रेम वर्मा", name_gu: "શ્રી પ્રેમ વર્મા", title: "Founder Member", title_hi: "संस्थापक सदस्य", title_gu: "સ્થાપક સભ્ય", location: "New Delhi (HQ)", location_hi: "नई दिल्ली (मुख्यालय)", location_gu: "નવી દિલ્હી (મુખ્ય મથક)", category: "national" },
+            { name: "Mrs. Rashmi Dhekne Gupta", name_hi: "श्रीमती रश्मि ढेकने गुप्ता", name_gu: "श्रीमती रश्मि ढेकने गुप्ता", title: "National Spokesperson", title_hi: "राष्ट्रीय प्रवक्ता", title_gu: "રાષ્ટ્રીય પ્રવક્તા", location: "New Delhi (HQ)", location_hi: "नई दिल्ली (मुख्यालय)", location_gu: "નવી દિલ્હી (મુખ્ય મથક)", category: "national" },
+            { name: "Mr. Ankit", name_hi: "श्री अंकित", name_gu: "શ્રી અંકિત", title: "National Spokesperson", title_hi: "राष्ट्रीय प्रवक्ता", title_gu: "રાષ્ટ્રીય પ્રવક્તા", location: "New Delhi (HQ)", location_hi: "नई दिल्ली (मुख्यालय)", location_gu: "નવી દિલ્હી (મુખ્ય मथक)", category: "national" },
+            { name: "Mr. Sanjeev Acharya", name_hi: "श्री संजीव आचार्य", name_gu: "શ્રી સંજીવ આચાર્ય", title: "National Secretary", title_hi: "राष्ट्रीय सचिव", title_gu: "રાષ્ટ્રીય સચિવ", location: "New Delhi (HQ)", location_hi: "नई दिल्ली (मुख्यालय)", location_gu: "નવી દિલ્હી (મુખ્ય મથક)", category: "national" },
+            { name: "Mr. Abhishek Mishra", name_hi: "श्री अभिषेक मिश्रा", name_gu: "શ્રી અભિષેક મિશ્રા", title: "National Secretary", title_hi: "राष्ट्रीय सचिव", title_gu: "રાષ્ટ્રીય સચિવ", location: "New Delhi (HQ)", location_hi: "नई दिल्ली (मुख्यालय)", location_gu: "નવી દિલ્હી (મુખ્ય મથક)", category: "national" },
+            { name: "Mr. Divyam Gupta", name_hi: "श्री दिव्यम गुप्ता", name_gu: "શ્રી દિવ્યમ ગુપ્તા", title: "National Campaigner", title_hi: "राष्ट्रीय प्रचारक", title_gu: "રાષ્ટ્રીય પ્રચારક", location: "New Delhi (HQ)", location_hi: "नई दिल्ली (मुख्यालय)", location_gu: "નવી દિલ્હી (મુખ્ય મથક)", category: "national" },
+            { name: "Mr. Deepak Vashisth", name_hi: "श्री दीपक वशिष्ठ", name_gu: "શ્રી દીપક વશિષ્ઠ", title: "State President", title_hi: "राज्य अध्यक्ष", title_gu: "રાજ્ય પ્રમુખ", location: "Delhi", location_hi: "दिल्ली", location_gu: "દિલ્હી", category: "state" },
+            { name: "Mr. Sanjay Agarwal", name_hi: "श्री संजय अग्रवाल", name_gu: "શ્રી સંજય અગ્રવાલ", title: "State President", title_hi: "राज्य अध्यक्ष", title_gu: "રાજ્ય પ્રમુખ", location: "Madhya Pradesh", location_hi: "मध्य प्रदेश", location_gu: "મધ્ય પ્રદેશ", category: "state" },
+            { name: "Mr Deepak vashisth", name_hi: "श्री दीपक वशिष्ठ", name_gu: "શ્રી દીપક વશિષ્ઠ", title: "Delhi State President", title_hi: "दिल्ली राज्य अध्यक्ष", title_gu: "દિલ્હી રાજ્ય પ્રમુખ", location: "Delhi", location_hi: "दिल्ली", location_gu: "દિલ્હી", category: "state" },
+            { name: "Mr Updesh Singh (Shantanu Singh)", name_hi: "श्री उपदेश सिंह (शांतनु सिंह)", name_gu: "શ્રી ઉપદેશ સિંહ (શાંતનુ સિંહ)", title: "East Delhi President", title_hi: "पूर्वी दिल्ली अध्यक्ष", title_gu: "પૂર્વ દિલ્હી પ્રમુખ", location: "East Delhi", location_hi: "पूर्वी दिल्ली", location_gu: "પૂર્વ દિલ્હી", category: "state" },
+            { name: "Mr. Sahab Singh", name_hi: "श्री साहब सिंह", name_gu: "શ્રી સાહબ સિંહ", title: "State President", title_hi: "राज्य अध्यक्ष", title_gu: "રાજ્ય પ્રમુખ", location: "Rajasthan", location_hi: "राजस्थान", location_gu: "રાજભૂમિ (રાજસ્થાન)", category: "state" },
+            { name: "Mr. Vinay Gupta", name_hi: "श्री विनय गुप्ता", name_gu: "શ્રી વિનય ગુપ્તા", title: "State President", title_hi: "राज्य अध्यक्ष", title_gu: "રાજ્ય પ્રમુખ", location: "Jammu & Kashmir", location_hi: "जम्मू और कश्मीर", location_gu: "જમ્મુ અને કાશ્મીર", category: "state" },
+            { name: "Mr. Montu Chauhan", name_hi: "श्री मोंटू चौहान", name_gu: "શ્રી મોન્ટુ ચૌહાણ", title: "District President", title_hi: "जिला अध्यक्ष", title_gu: "જિલ્લા પ્રમુખ", location: "Jharkhand", location_hi: "झारखंड", location_gu: "ઝારખંડ", category: "state" },
+            { name: "Mr. Pratik Bhat", name_hi: "श्री प्रतीक भट्ट", name_gu: "શ્રી પ્રતીક ભટ્ટ", title: "President", title_hi: "अध्यक्ष", title_gu: "પ્રમુખ", location: "Gujarat", location_hi: "गुजरात", location_gu: "ગુજરાત", category: "state" },
+            { name: "Mr. Sanjeet Acharya", name_hi: "श्री संजीत आचार्य", name_gu: "શ્રી સંજીત આચાર્ય", title: "In-Charge", title_hi: "प्रभारी", title_gu: "પ્રભારી", location: "Odisha", location_hi: "ओडिशा", location_gu: "ઓડિશા", category: "state" },
+            { name: "Mr. Shibu Dev", name_hi: "श्री शिबू देव", name_gu: "શ્રી શિબु देव", title: "State President", title_hi: "राज्य अध्यक्ष", title_gu: "રાજ્ય પ્રમુખ", location: "Odisha", location_hi: "ओडिशा", location_gu: "ઓડિશા", category: "state" },
+            { name: "Mr. Avijit Bain", name_hi: "श्री अभिजीत बैन", name_gu: "શ્રી અભિજીત બૈન", title: "District President, Malda", title_hi: "जिला अध्यक्ष, मालदा", title_gu: "જિલ્લા પ્રમુખ, માલદા", location: "West Bengal", location_hi: "पश्चिम बंगाल", location_gu: "પશ્ચિમ બંગાળ", category: "state" },
+            { name: "Mr. Subash Vishwanath", name_hi: "श्री सुभाष विश्वनाथ", name_gu: "શ્રી સુભાષ વિશ્વનાથ", title: "State President", title_hi: "राज्य अध्यक्ष", title_gu: "રાજ્ય પ્રમુખ", location: "Kerala", location_hi: "केरल", location_gu: "કેરળ", category: "state" },
+            { name: "Mr. Amit Shukla", name_hi: "श्री अमित शुक्ला", name_gu: "શ્રી અમિત શુક્લા", title: "State Vice President", title_hi: "राज्य उपाध्यक्ष", title_gu: "રાજ્ય ઉપપ્રમુખ", location: "Uttar Pradesh", location_hi: "उत्तर प्रदेश", location_gu: "ઉત્તર પ્રદેશ", category: "state" },
+            { name: "Mr. Ravindra Kumar", name_hi: "श्री रवींद्र कुमार", name_gu: "શ્રી રવીન્દ્ર કુમાર", title: "President", title_hi: "अध्यक्ष", title_gu: "પ્રમુખ", location: "Jharkhand", location_hi: "झारखंड", location_gu: "ઝારખંડ", category: "state" },
+            { name: "Mr. Ved Murti Shastri", name_hi: "श्री वेद मूर्ति शास्त्री", name_gu: "શ્રી વેદ મૂર્તિ શાસ્ત્રી", title: "In-charge", title_hi: "प्रभारी", title_gu: "પ્રભારી", location: "Bihar", location_hi: "बिहार", location_gu: "બિહાર", category: "state" },
+            { name: "Mr. Ujjwal Dev", name_hi: "श्री उज्जवल देव", name_gu: "શ્રી ઉજ્જવલ દેવ", title: "President (Office Agartala)", title_hi: "अध्यक्ष (कार्यालय अगरतला)", title_gu: "પ્રમુખ (ઓફિસ અગરતલા)", location: "Tripura", location_hi: "त्रिपुरा", location_gu: "ત્રિપુરા", category: "state" },
+            { name: "Mr. A Arul", name_hi: "श्री ए अरुल", name_gu: "શ્રી એ અરુલ", title: "State President", title_hi: "राज्य अध्यक्ष", title_gu: "રાજ્ય પ્રમુખ", location: "Tamil Nadu", location_hi: "तमिलनाडु", location_gu: "તમિલનાડુ", category: "state" },
+            { name: "Mr. Srinu Godse", name_hi: "श्री श्रीनु गोडसे", name_gu: "શ્રી શ્રીનુ ગોડસે", title: "State President", title_hi: "राज्य अध्यक्ष", title_gu: "રાજ્ય પ્રમુખ", location: "Telangana", location_hi: "तेलंगाना", location_gu: "તેલંગાણા", category: "state" },
+            { name: "Mr. Sushant Patil", name_hi: "श्री सुशांत पाटिल", name_gu: "શ્રી સુશાંત પાટિલ", title: "General Secretary", title_hi: "महासचिव", title_gu: "સામાન્ય સચિવ", location: "Maharashtra", location_hi: "महाराष्ट्र", location_gu: "મહારાષ્ટ્ર", category: "state" },
+            { name: "Mr. Ajit Singh", name_hi: "श्री अजीत सिंह", name_gu: "શ્રી અજીત સિંહ", title: "In-Charge, Hindu Vidhyarthi Sena", title_hi: "प्रभारी, हिंदू विद्यार्थी सेना", title_gu: "પ્રભારી, હિન્દુ વિદ્યાર્થી સેના", location: "JNU, Delhi", location_hi: "जेएनयू, दिल्ली", location_gu: "જેએનયુ, દિલ્હી", category: "state" }
+        ];
+
+        // State variables to lock language selection
+        let currentLanguage = 'en';
+
+        // Language gate function
+        function selectLanguage(lang) {
+            currentLanguage = lang;
+            
+            // Sync standard select elements in header and mobile layout
+            document.getElementById('header-lang-switch').value = lang;
+            document.getElementById('mobile-lang-switch').value = lang.toUpperCase();
+
+            // Run the site translation engine
+            applyTranslations(lang);
+
+            // Hide overlay smoothly
+            const gate = document.getElementById('language-gate');
+            gate.classList.add('opacity-0', 'pointer-events-none');
+            
+            // Remove blur locking on the main structure
+            const mainContent = document.getElementById('main-content');
+            mainContent.classList.remove('blur-lock');
+
+            // Allow normal body scrolling
+            document.body.classList.remove('overflow-hidden');
+
+            // Load leadership lists
+            renderAssociates(associatesData);
+        }
+
+        // Translation Engine function
+        function applyTranslations(lang) {
+            const dictionary = siteTranslations[lang];
+            
+            // Translate all elements containing the data-translate attribute
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const translationKey = element.getAttribute('data-translate');
+                if (dictionary[translationKey]) {
+                    element.innerHTML = dictionary[translationKey];
+                }
+            });
+
+            // Adjust form placeholders translation
+            const nameInput = document.getElementById('volunteer-name');
+            const phoneInput = document.getElementById('volunteer-phone');
+            const messageInput = document.getElementById('volunteer-message');
+
+            if (lang === 'hi') {
+                nameInput.placeholder = "अपना नाम दर्ज करें";
+                phoneInput.placeholder = "10-अंकीय नंबर दर्ज करें";
+                messageInput.placeholder = "अपने विचार या क्षमताएं व्यक्त करें...";
+            } else if (lang === 'gu') {
+                nameInput.placeholder = "તમારું નામ દાખલ કરો";
+                phoneInput.placeholder = "૧૦-આંકડાનો નંબર લખો";
+                messageInput.placeholder = "તમારા વિચારો અથવા સેવાની માહિતી લખો...";
+            } else {
+                nameInput.placeholder = "Enter your name";
+                phoneInput.placeholder = "Enter 10-digit number";
+                messageInput.placeholder = "Express your ideas or capabilities...";
+            }
+
+            // Re-render leadership grid to reflect newly swapped names and states
+            renderAssociates(associatesData);
+        }
+
+        // Switch site language at any point from navigation headers
+        function toggleSiteLanguage(lang) {
+            currentLanguage = lang;
+            applyTranslations(lang);
+        }
+
+        // Mobile Menu Toggling
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuButton.addEventListener('click', () => {
+            const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true';
+            mobileMenuButton.setAttribute('aria-expanded', !isExpanded);
+            mobileMenu.classList.toggle('hidden');
+            
+            // Switch Icons
+            if (isExpanded) {
+                menuIcon.className = 'fa-solid fa-bars text-2xl';
+            } else {
+                menuIcon.className = 'fa-solid fa-xmark text-2xl';
+            }
+        });
+
+        function toggleMenu() {
+            mobileMenu.classList.add('hidden');
+            menuIcon.className = 'fa-solid fa-bars text-2xl';
+            mobileMenuButton.setAttribute('aria-expanded', 'false');
+        }
+
+        // Render Associates into Grid
+        function renderAssociates(list) {
+            const grid = document.getElementById('associates-grid');
+            if (!grid) return; // Prevent executing before window render finishes
+            grid.innerHTML = '';
+
+            if (list.length === 0) {
+                let fallbackMsg = 'No leaders matched your current search parameters.';
+                let fallbackSub = 'Try spelling the name differently or reset filters.';
+                if (currentLanguage === 'hi') {
+                    fallbackMsg = 'आपके खोज के अनुसार कोई सदस्य नहीं मिला।';
+                    fallbackSub = 'कृपया वर्तनी की जाँच करें या फ़िल्टर बदलें।';
+                } else if (currentLanguage === 'gu') {
+                    fallbackMsg = 'તમારી શોધ મુજબ કોઈ સભ્ય મળ્યા નથી.';
+                    fallbackSub = 'કૃપા કરીને નામ ફરીથી તપાસો અથવા ફિલ્ટર બદલો.';
+                }
+                grid.innerHTML = `
+                    <div class="col-span-full py-12 text-center text-gray-500">
+                        <i class="fa-solid fa-people-group text-5xl mb-4 text-saffron-300"></i>
+                        <p class="text-xl font-bold">${fallbackMsg}</p>
+                        <p class="text-sm mt-1">${fallbackSub}</p>
+                    </div>
+                `;
+                document.getElementById('results-count').innerText = (currentLanguage === 'hi' ? 'कोई परिणाम नहीं' : (currentLanguage === 'gu' ? 'કોઈ પરિણામ નથી' : 'No leaders found'));
+                return;
+            }
+
+            list.forEach(item => {
+                const isNational = item.category === 'national';
+                const badgeColor = isNational ? 'bg-accentred-100 text-accentred-800' : 'bg-saffron-100 text-saffron-800';
+                
+                let cardName = item.name;
+                let cardTitle = item.title;
+                let cardLoc = item.location;
+
+                if (currentLanguage === 'hi') {
+                    cardName = item.name_hi;
+                    cardTitle = item.title_hi;
+                    cardLoc = item.location_hi;
+                } else if (currentLanguage === 'gu') {
+                    cardName = item.name_gu;
+                    cardTitle = item.title_gu;
+                    cardLoc = item.location_gu;
+                }
+                
+                let nationalTag = 'National Executive';
+                let stateTag = 'State Representative';
+                let contactAction = 'Contact';
+
+                if (currentLanguage === 'hi') {
+                    nationalTag = 'राष्ट्रीय कार्यकारिणी';
+                    stateTag = 'राज्य प्रतिनिधि';
+                    contactAction = 'संपर्क करें';
+                } else if (currentLanguage === 'gu') {
+                    nationalTag = 'રાષ્ટ્રીય કારોબારી';
+                    stateTag = 'રાજ્ય પ્રતિનિધિ';
+                    contactAction = 'સંપર્ક કરો';
+                }
+
+                const card = document.createElement('div');
+                card.className = "bg-white p-6 rounded-2xl border border-gray-150 hover:border-saffron-400 hover:shadow-md transition-all flex flex-col justify-between space-y-4";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center space-x-3 mb-3">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-saffron-100 to-orange-100 text-accentred-500 flex items-center justify-center font-bold">
+                                ${cardName.charAt(4) || cardName.charAt(0)}
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${badgeColor}">
+                                    ${isNational ? nationalTag : stateTag}
+                                </span>
+                            </div>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 leading-snug">${cardName}</h4>
+                        <p class="text-sm text-gray-500 mt-1 font-semibold">${cardTitle}</p>
+                    </div>
+                    <div class="border-t border-gray-100 pt-3 flex items-center justify-between text-xs text-gray-600">
+                        <span><i class="fa-solid fa-location-dot text-saffron-500 mr-1"></i> ${cardLoc}</span>
+                        <button onclick="prefillContact('${cardName}')" class="text-accentred-500 hover:underline font-bold">${contactAction}</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            let totalText = `Showing ${list.length} leader(s)`;
+            if (currentLanguage === 'hi') {
+                totalText = `${list.length} नेतृत्व प्रदर्शित`;
+            } else if (currentLanguage === 'gu') {
+                totalText = `${list.length} નેતૃત્વ પ્રદર્શિત`;
+            }
+            document.getElementById('results-count').innerText = totalText;
+        }
+
+        // Live Filtering & Searching Logic for leadership lists
+        function filterAssociates() {
+            const query = document.getElementById('associate-search').value.toLowerCase().trim();
+            const filterValue = document.getElementById('associate-filter').value;
+
+            const filtered = associatesData.filter(item => {
+                const nameEn = item.name.toLowerCase();
+                const nameHi = item.name_hi.toLowerCase();
+                const nameGu = item.name_gu.toLowerCase();
+                const locEn = item.location.toLowerCase();
+                const locHi = item.location_hi.toLowerCase();
+                const locGu = item.location_gu.toLowerCase();
+
+                const matchQuery = nameEn.includes(query) || nameHi.includes(query) || nameGu.includes(query) || locEn.includes(query) || locHi.includes(query) || locGu.includes(query);
+                const matchCategory = filterValue === 'all' || item.category === filterValue;
+                return matchQuery && matchCategory;
+            });
+
+            renderAssociates(filtered);
+        }
+
+        // Prefill contact form with Leader or Incident inquiry
+        function prefillContact(leaderName) {
+            let textHi = `नमस्ते, मैं ${leaderName} द्वारा संचालित प्रभाग के विषय में विस्तृत जानकारी प्राप्त करने हेतु संपर्क स्थापित करना चाहता हूँ।`;
+            let textEn = `Hello, I would like to establish contact with or get details regarding the division managed by ${leaderName}.`;
+            let textGu = `નમસ્તે, હું ${leaderName} દ્વારા સંચાલિત વિભાગ અંગે વિસ્તૃત માહિતી મેળવવા માટે આપનો સંપર્ક કરવા માંગુ છું.`;
+            
+            if (leaderName === 'Charter Document Request') {
+                let requestHi = `नमस्ते, मैं "Hindu Sena.docx" से सत्यापन विवरण या मूलभूत दिशानिर्देशों की एक प्रति का अनुरोध करना चाहता हूँ।`;
+                let requestEn = `Hello, I am looking to request verification details or a copy of the foundational guidelines from "Hindu Sena.docx".`;
+                let requestGu = `નમસ્તે, હું "Hindu Sena.docx" માંથી વેરિફિકેશન વિગતો અથવા તેના પાયાના માર્ગદર્શિકાની નકલની વિનંતી કરવા માંગુ છું.`;
+                
+                if (currentLanguage === 'hi') {
+                    document.getElementById('volunteer-message').value = requestHi;
+                } else if (currentLanguage === 'gu') {
+                    document.getElementById('volunteer-message').value = requestGu;
+                } else {
+                    document.getElementById('volunteer-message').value = requestEn;
+                }
+            } else if (leaderName === 'Love Jihad Help Desk') {
+                let ljHi = `नमस्ते, मैं यहाँ लव जिहाद से संबंधित एक संदेहास्पद मामले या घटना की रिपोर्ट करने और कानूनी सुरक्षा/मार्गदर्शन के लिए संपर्क कर रहा हूँ।`;
+                let ljEn = `Hello, I am contacting the Hindu Sena team to report a suspected case or incident relating to coercive conversion (Love Jihad) and request urgent legal counseling/support.`;
+                let ljGu = `નમસ્તે, હું લવ જેહાદ સંબંધિત શંકાસ્પદ કેસ અથવા ઘટનાની જાણ કરવા અને તાત્કાલિક કાયદાકીય માર્ગદર્શન માટે સંપર્ક કરી રહ્યો છું.`;
+                
+                if (currentLanguage === 'hi') {
+                    document.getElementById('volunteer-message').value = ljHi;
+                } else if (currentLanguage === 'gu') {
+                    document.getElementById('volunteer-message').value = ljGu;
+                } else {
+                    document.getElementById('volunteer-message').value = ljEn;
+                }
+            } else if (leaderName === 'Land Encroachment Cell') {
+                let lndHi = `नमस्ते, मैं सार्वजनिक भूमि, वन संपदा या मंदिर के प्राचीन क्षेत्र के आसपास हो रहे अनधिकृत निर्माण या लैंड जिहाद के संदर्भ में शिकायत दर्ज कराना चाहता हूँ।`;
+                let lndEn = `Hello, I am writing to submit details regarding suspected unauthorized religious structure construction or land encroachment (Land Jihad) observed near a public area or historic temple site.`;
+                let lndGu = `નમસ્તે, હું જાહેર જમીન, વન જમીન અથવા મંદિર વિસ્તાર નજીક થઈ રહેલા ગેરકાયદેસર બાંધકામ (લેન્ડ જેહાદ) ની ફરિયાદ નોંધાવવા માંગુ છું.`;
+
+                if (currentLanguage === 'hi') {
+                    document.getElementById('volunteer-message').value = lndHi;
+                } else if (currentLanguage === 'gu') {
+                    document.getElementById('volunteer-message').value = lndGu;
+                } else {
+                    document.getElementById('volunteer-message').value = lndEn;
+                }
+            } else {
+                if (currentLanguage === 'hi') {
+                    document.getElementById('volunteer-message').value = textHi;
+                } else if (currentLanguage === 'gu') {
+                    document.getElementById('volunteer-message').value = textGu;
+                } else {
+                    document.getElementById('volunteer-message').value = textEn;
+                }
+            }
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Form Submit Handler
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('volunteer-name').value;
+            
+            // Show Success Panel
+            document.getElementById('filled-name').innerText = name;
+            document.getElementById('form-success-box').classList.remove('hidden');
+        }
+
+        // Reset Form
+        function resetForm() {
+            document.getElementById('membershipForm').reset();
+            document.getElementById('form-success-box').classList.add('hidden');
+        }
+
+        // Prefill Wing from button clicks
+        function openJoinForm(wingName) {
+            document.getElementById('volunteer-wing').value = wingName;
+            
+            let joinHi = `मैं विशेष रूप से ${wingName} के तहत अपनी सेवाएं देने का इच्छुक हूँ। कृपया मुझे बताएं कि मैं इसकी विकास यात्रा और संगठनात्मक लक्ष्यों में कैसे योगदान दे सकता हूँ।`;
+            let joinEn = `I am interested in volunteering specifically under the ${wingName}. Please let me know how I can contribute to its goals.`;
+            let joinGu = `હું ખાસ કરીને ${wingName} હેઠળ સેવાઓ આપવા માટે ઉત્સુક છું. કૃપા કરીને મને જણાવો કે હું આના વિકાસ અને સંગઠનાત્મક લક્ષ્યોમાં કેવી રીતે યોગદાન આપી શકું છું.`;
+
+            if (currentLanguage === 'hi') {
+                document.getElementById('volunteer-message').value = joinHi;
+            } else if (currentLanguage === 'gu') {
+                document.getElementById('volunteer-message').value = joinGu;
+            } else {
+                document.getElementById('volunteer-message').value = joinEn;
+            }
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
